@@ -5,6 +5,7 @@
       <span>Termin<strong>Hub</strong></span>
     </a>
 
+    <!-- Navigacija na večjih zaslonih -->
     <nav class="nav">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Domov</a>
       <a routerLink="/igrisca" routerLinkActive="active">Igrišča</a>
@@ -15,8 +16,27 @@
     </nav>
 
     <div class="actions">
-      <a routerLink="/prijava" class="btn btn-outline btn-small">Prijava</a>
-      <a routerLink="/registracija" class="btn btn-primary btn-small">Registracija</a>
+      <a matButton="outlined" routerLink="/prijava" class="login">
+        <fa-icon [icon]="icons.login" /> Prijava
+      </a>
+      <a matButton="filled" routerLink="/registracija">
+        <fa-icon [icon]="icons.register" /> Registracija
+      </a>
+
+      <!-- Meni na telefonu in tablici (Material Menu) -->
+      <button matIconButton class="menu-btn" [matMenuTriggerFor]="mainMenu" aria-label="Odpri meni">
+        <fa-icon [icon]="icons.menu" />
+      </button>
     </div>
   </div>
+
+  <mat-menu #mainMenu="matMenu" xPosition="before">
+    <a mat-menu-item routerLink="/">Domov</a>
+    <a mat-menu-item routerLink="/igrisca">Igrišča</a>
+    <a mat-menu-item routerLink="/moje-rezervacije">Moje rezervacije</a>
+    <a mat-menu-item routerLink="/admin">Admin</a>
+    <a mat-menu-item routerLink="/o-nas">O nas</a>
+    <a mat-menu-item routerLink="/kontakt">Kontakt</a>
+    <a mat-menu-item routerLink="/prijava">Prijava</a>
+  </mat-menu>
 </header>

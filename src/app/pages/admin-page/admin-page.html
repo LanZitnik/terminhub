@@ -27,164 +27,212 @@
     </app-stat-card>
   </div>
 
-  <!-- Zavihki so zaenkrat samo vizualni (v 5. tednu Material Tabs). -->
-  <nav class="tabs">
-    <a href="#igrisca" class="tab active">Igrišča</a>
-    <a href="#termini" class="tab">Termini</a>
-    <a href="#rezervacije" class="tab">Rezervacije</a>
-    <a href="#uporabniki" class="tab">Uporabniki</a>
-  </nav>
+  <!-- Material Tabs -->
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
 
-  <!-- IGRIŠČA -->
-  <div class="panel" id="igrisca">
-    <app-section-header>
-      Igrišča
-      <input action class="input input-small search" type="search" placeholder="Išči igrišče ..." />
-    </app-section-header>
+    <!-- ===== IGRIŠČA ===== -->
+    <mat-tab label="Igrišča">
+      <div class="tab-body">
+        <div class="panel">
+          <app-section-header>
+            Igrišča
+            <mat-form-field action appearance="outline" subscriptSizing="dynamic" class="search">
+              <fa-icon matPrefix class="field-icon" [icon]="icons.search" />
+              <input matInput type="search" placeholder="Išči igrišče ..." />
+            </mat-form-field>
+          </app-section-header>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Naziv</th><th>Šport</th><th>Lokacija</th><th>Cena/h</th><th>Stanje</th><th>Akcije</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Teniško igrišče Tivoli</td><td>Tenis</td><td>Ljubljana</td><td>15 €</td>
-            <td><app-badge class="success">aktivno</app-badge></td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
-          </tr>
-          <tr>
-            <td>Športna dvorana Center</td><td>Košarka</td><td>Maribor</td><td>40 €</td>
-            <td><app-badge class="success">aktivno</app-badge></td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
-          </tr>
-          <tr>
-            <td>Badminton center Koper</td><td>Badminton</td><td>Koper</td><td>12 €</td>
-            <td><app-badge class="success">aktivno</app-badge></td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
-          </tr>
-          <tr>
-            <td>Odbojka na mivki Kranj</td><td>Odbojka</td><td>Kranj</td><td>20 €</td>
-            <td><app-badge>zaprto (zima)</app-badge></td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- OBRAZCA ZA DODAJANJE -->
-  <div class="forms">
-    <div class="panel">
-      <h2>Dodaj igrišče</h2>
-      <form class="form" novalidate>
-        <label class="form-field">
-          Naziv
-          <input type="text" placeholder="npr. Teniško igrišče Tivoli" />
-        </label>
-        <div class="form-row">
-          <label class="form-field">
-            Šport
-            <select>
-              <option>Nogomet</option>
-              <option>Košarka</option>
-              <option>Tenis</option>
-              <option>Badminton</option>
-              <option>Odbojka</option>
-            </select>
-          </label>
-          <label class="form-field">
-            Cena na uro (€)
-            <input type="number" placeholder="15" />
-          </label>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Naziv</th><th>Šport</th><th>Lokacija</th><th>Cena/h</th><th>Stanje</th><th>Akcije</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Teniško igrišče Tivoli</td><td>Tenis</td><td>Ljubljana</td><td>15 €</td>
+                  <td><app-badge class="success">aktivno</app-badge></td>
+                  <td class="row-actions">
+                    <button matIconButton aria-label="Uredi"><fa-icon [icon]="icons.edit" /></button>
+                    <button matIconButton class="danger" aria-label="Izbriši"><fa-icon [icon]="icons.remove" /></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Športna dvorana Center</td><td>Košarka</td><td>Maribor</td><td>40 €</td>
+                  <td><app-badge class="success">aktivno</app-badge></td>
+                  <td class="row-actions">
+                    <button matIconButton aria-label="Uredi"><fa-icon [icon]="icons.edit" /></button>
+                    <button matIconButton class="danger" aria-label="Izbriši"><fa-icon [icon]="icons.remove" /></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Badminton center Koper</td><td>Badminton</td><td>Koper</td><td>12 €</td>
+                  <td><app-badge class="success">aktivno</app-badge></td>
+                  <td class="row-actions">
+                    <button matIconButton aria-label="Uredi"><fa-icon [icon]="icons.edit" /></button>
+                    <button matIconButton class="danger" aria-label="Izbriši"><fa-icon [icon]="icons.remove" /></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Odbojka na mivki Kranj</td><td>Odbojka</td><td>Kranj</td><td>20 €</td>
+                  <td><app-badge>zaprto (zima)</app-badge></td>
+                  <td class="row-actions">
+                    <button matIconButton aria-label="Uredi"><fa-icon [icon]="icons.edit" /></button>
+                    <button matIconButton class="danger" aria-label="Izbriši"><fa-icon [icon]="icons.remove" /></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <label class="form-field">
-          Lokacija
-          <input type="text" placeholder="Naslov, mesto" />
-        </label>
-        <label class="form-field">
-          Opis
-          <textarea placeholder="Kratek opis igrišča ..."></textarea>
-        </label>
-        <button class="btn btn-primary" type="button">Shrani igrišče</button>
-      </form>
-    </div>
 
-    <div class="panel" id="termini">
-      <h2>Dodaj termine</h2>
-      <form class="form" novalidate>
-        <label class="form-field">
-          Igrišče
-          <select>
-            <option>Teniško igrišče Tivoli</option>
-            <option>Športna dvorana Center</option>
-            <option>Badminton center Koper</option>
-          </select>
-        </label>
-        <label class="form-field">
-          Datum
-          <input type="date" />
-        </label>
-        <div class="form-row">
-          <label class="form-field">
-            Od
-            <input type="time" value="08:00" />
-          </label>
-          <label class="form-field">
-            Do
-            <input type="time" value="22:00" />
-          </label>
+        <div class="panel add-form">
+          <h2>Dodaj igrišče</h2>
+          <form class="form" novalidate>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Naziv</mat-label>
+              <input matInput placeholder="npr. Teniško igrišče Tivoli" />
+            </mat-form-field>
+            <div class="form-row">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Šport</mat-label>
+                <mat-select value="nogomet">
+                  <mat-option value="nogomet">Nogomet</mat-option>
+                  <mat-option value="kosarka">Košarka</mat-option>
+                  <mat-option value="tenis">Tenis</mat-option>
+                  <mat-option value="badminton">Badminton</mat-option>
+                  <mat-option value="odbojka">Odbojka</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Cena na uro</mat-label>
+                <input matInput type="number" placeholder="15" />
+                <span matTextSuffix>€</span>
+              </mat-form-field>
+            </div>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Lokacija</mat-label>
+              <input matInput placeholder="Naslov, mesto" />
+            </mat-form-field>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Opis</mat-label>
+              <textarea matInput rows="4" placeholder="Kratek opis igrišča ..."></textarea>
+            </mat-form-field>
+            <button matButton="filled" type="button"><fa-icon [icon]="icons.add" /> Shrani igrišče</button>
+          </form>
         </div>
-        <label class="form-field">
-          Dolžina termina
-          <select>
-            <option>60 minut</option>
-            <option>90 minut</option>
-            <option>120 minut</option>
-          </select>
-        </label>
-        <button class="btn btn-primary" type="button">Ustvari termine</button>
-      </form>
-    </div>
-  </div>
+      </div>
+    </mat-tab>
 
-  <!-- REZERVACIJE -->
-  <app-section-header class="block-title" id="rezervacije">Zadnje rezervacije</app-section-header>
-  <div class="stack">
-    <app-booking-item>
-      <span date>15.<br />dec</span>
-      <span title>Teniško igrišče Tivoli – Janez Novak</span>
-      <span details>10:00 – 11:00 · 15 €</span>
-    </app-booking-item>
+    <!-- ===== TERMINI ===== -->
+    <mat-tab label="Termini">
+      <div class="tab-body">
+        <div class="panel add-form">
+          <h2>Dodaj termine</h2>
+          <form class="form" novalidate>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Igrišče</mat-label>
+              <mat-select value="tivoli">
+                <mat-option value="tivoli">Teniško igrišče Tivoli</mat-option>
+                <mat-option value="center">Športna dvorana Center</mat-option>
+                <mat-option value="koper">Badminton center Koper</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Datum</mat-label>
+              <input matInput [matDatepicker]="slotPicker" />
+              <mat-datepicker-toggle matIconSuffix [for]="slotPicker" />
+              <mat-datepicker #slotPicker />
+            </mat-form-field>
+            <div class="form-row">
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Od</mat-label>
+                <input matInput type="time" value="08:00" />
+              </mat-form-field>
+              <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                <mat-label>Do</mat-label>
+                <input matInput type="time" value="22:00" />
+              </mat-form-field>
+            </div>
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Dolžina termina</mat-label>
+              <mat-select value="60">
+                <mat-option value="60">60 minut</mat-option>
+                <mat-option value="90">90 minut</mat-option>
+                <mat-option value="120">120 minut</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <button matButton="filled" type="button"><fa-icon [icon]="icons.add" /> Ustvari termine</button>
+          </form>
+        </div>
+      </div>
+    </mat-tab>
 
-    <app-booking-item>
-      <span date>17.<br />dec</span>
-      <span title>Športna dvorana Center – Ana Kovač</span>
-      <span details>18:00 – 19:00 · 40 €</span>
-    </app-booking-item>
+    <!-- ===== REZERVACIJE ===== -->
+    <mat-tab label="Rezervacije">
+      <div class="stack tab-body">
+        <app-booking-item>
+          <span date>15.<br />dec</span>
+          <span title>Teniško igrišče Tivoli – Janez Novak</span>
+          <span details>10:00 – 11:00 · 15 €</span>
+        </app-booking-item>
 
-    <app-booking-item class="cancelled">
-      <span date>14.<br />dec</span>
-      <span title>Badminton center Koper – Luka Horvat</span>
-      <span details>09:00 – 10:00 · 12 €</span>
-    </app-booking-item>
-  </div>
+        <app-booking-item>
+          <span date>17.<br />dec</span>
+          <span title>Športna dvorana Center – Ana Kovač</span>
+          <span details>18:00 – 19:00 · 40 €</span>
+        </app-booking-item>
 
-  <!-- UPORABNIKI -->
-  <div class="panel users" id="uporabniki">
-    <app-section-header>Uporabniki</app-section-header>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Ime in priimek</th><th>E-pošta</th><th>Vloga</th><th>Rezervacije</th><th>Registriran</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Janez Novak</td><td>janez.novak&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>12</td><td>3. 9. 2026</td></tr>
-          <tr><td>Ana Kovač</td><td>ana.kovac&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>5</td><td>21. 10. 2026</td></tr>
-          <tr><td>Luka Horvat</td><td>luka.horvat&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>2</td><td>30. 11. 2026</td></tr>
-          <tr><td>Maja Admin</td><td>admin&#64;terminhub.si</td><td><app-badge class="accent">administrator</app-badge></td><td>–</td><td>1. 9. 2026</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+        <app-booking-item class="cancelled">
+          <span date>14.<br />dec</span>
+          <span title>Badminton center Koper – Luka Horvat</span>
+          <span details>09:00 – 10:00 · 12 €</span>
+        </app-booking-item>
+      </div>
+    </mat-tab>
+
+    <!-- ===== UPORABNIKI (Material Table) ===== -->
+    <mat-tab label="Uporabniki">
+      <div class="tab-body">
+        <div class="panel">
+          <app-section-header>Uporabniki</app-section-header>
+
+          <div class="table-wrap">
+            <table mat-table [dataSource]="users">
+              <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef>Ime in priimek</th>
+                <td mat-cell *matCellDef="let user">{{ user.name }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef>E-pošta</th>
+                <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="role">
+                <th mat-header-cell *matHeaderCellDef>Vloga</th>
+                <td mat-cell *matCellDef="let user">
+                  <app-badge [class.violet]="user.role === 'uporabnik'" [class.accent]="user.role === 'administrator'">
+                    {{ user.role }}
+                  </app-badge>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="bookings">
+                <th mat-header-cell *matHeaderCellDef>Rezervacije</th>
+                <td mat-cell *matCellDef="let user">{{ user.bookings ?? '–' }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="registered">
+                <th mat-header-cell *matHeaderCellDef>Registriran</th>
+                <td mat-cell *matCellDef="let user">{{ user.registered }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="userColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: userColumns"></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
 </section>

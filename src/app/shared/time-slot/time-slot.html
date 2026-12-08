@@ -3,8 +3,8 @@
   Zaseden termin označimo z razredom: <app-time-slot class="busy">.
 -->
 <div class="slot">
-  <span class="time"><ng-content /></span>
+  <span class="time"><fa-icon [icon]="icons.clock" /> <ng-content /></span>
   <app-badge class="primary state-free">Prost</app-badge>
   <app-badge class="state-busy">Zaseden</app-badge>
-  <button class="btn btn-primary btn-small" type="button">Rezerviraj</button>
+  <button matButton="filled" class="reserve" type="button">Rezerviraj</button>
 </div>

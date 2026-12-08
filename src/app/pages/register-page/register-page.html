@@ -7,42 +7,44 @@
   <!-- Obrazec je v tej fazi samo vizualni; prava registracija je načrtovana za kasneje. -->
   <form class="form" novalidate>
     <div class="form-row">
-      <label class="form-field">
-        Ime
-        <input type="text" placeholder="Janez" autocomplete="given-name" />
-      </label>
-      <label class="form-field">
-        Priimek
-        <input type="text" placeholder="Novak" autocomplete="family-name" />
-      </label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Ime</mat-label>
+        <input matInput placeholder="Janez" autocomplete="given-name" />
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Priimek</mat-label>
+        <input matInput placeholder="Novak" autocomplete="family-name" />
+      </mat-form-field>
     </div>
 
-    <label class="form-field">
-      E-pošta
-      <input type="email" placeholder="ime@primer.si" autocomplete="email" />
-    </label>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>E-pošta</mat-label>
+      <fa-icon matPrefix class="field-icon" [icon]="icons.email" />
+      <input matInput type="email" placeholder="ime@primer.si" autocomplete="email" />
+    </mat-form-field>
 
-    <label class="form-field">
-      <span>Telefon <span class="form-hint">(neobvezno)</span></span>
-      <input type="tel" placeholder="041 123 456" autocomplete="tel" />
-    </label>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Telefon</mat-label>
+      <fa-icon matPrefix class="field-icon" [icon]="icons.phone" />
+      <input matInput type="tel" placeholder="041 123 456" autocomplete="tel" />
+      <mat-hint>Neobvezno</mat-hint>
+    </mat-form-field>
 
     <div class="form-row">
-      <label class="form-field">
-        Geslo
-        <input type="password" placeholder="Vsaj 8 znakov" autocomplete="new-password" />
-      </label>
-      <label class="form-field">
-        Ponovi geslo
-        <input type="password" placeholder="Ponovi geslo" autocomplete="new-password" />
-      </label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Geslo</mat-label>
+        <input matInput type="password" autocomplete="new-password" />
+        <mat-hint>Vsaj 8 znakov</mat-hint>
+      </mat-form-field>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Ponovi geslo</mat-label>
+        <input matInput type="password" autocomplete="new-password" />
+      </mat-form-field>
     </div>
 
-    <label class="checkbox">
-      <input type="checkbox" /> Strinjam se s pogoji uporabe in varstvom osebnih podatkov
-    </label>
+    <mat-checkbox>Strinjam se s pogoji uporabe in varstvom osebnih podatkov</mat-checkbox>
 
-    <button class="btn btn-primary btn-block" type="button">Ustvari račun</button>
+    <button matButton="filled" class="submit" type="button">Ustvari račun</button>
   </form>
 
   <span footer>Že imaš račun? <a routerLink="/prijava">Prijavi se</a></span>

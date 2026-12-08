@@ -16,6 +16,11 @@
 .time {
   font-weight: 600;
   flex: 1;
+
+  fa-icon {
+    color: var(--color-muted);
+    margin-right: 0.3rem;
+  }
 }
 
 /* Privzeto je termin prost */
@@ -39,7 +44,7 @@
     display: inline-block;
   }
 
-  .btn {
+  .reserve {
     visibility: hidden;
   }
 }

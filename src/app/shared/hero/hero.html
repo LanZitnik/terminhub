@@ -6,8 +6,8 @@
       vsi prosti termini športnih igrišč na enem mestu.
     </p>
     <div class="hero-actions">
-      <a routerLink="/igrisca" class="btn btn-primary">Poišči igrišče</a>
-      <a routerLink="/registracija" class="btn btn-outline">Ustvari račun</a>
+      <a matButton="filled" routerLink="/igrisca"><fa-icon [icon]="icons.search" /> Poišči igrišče</a>
+      <a matButton="outlined" routerLink="/registracija"><fa-icon [icon]="icons.register" /> Ustvari račun</a>
     </div>
   </div>
 
@@ -25,34 +25,34 @@
       </div>
       <div class="board-grid">
         <div class="col">
-          <i class="ev blue"></i><i class="ev empty"></i><i class="ev yellow"></i><i class="ev pink"></i>
+          <span class="ev blue"></span><span class="ev empty"></span><span class="ev yellow"></span><span class="ev pink"></span>
         </div>
         <div class="col">
-          <i class="ev pink"></i><i class="ev blue"></i><i class="ev empty"></i><i class="ev blue"></i>
+          <span class="ev pink"></span><span class="ev blue"></span><span class="ev empty"></span><span class="ev blue"></span>
         </div>
         <div class="col">
-          <i class="ev empty"></i><i class="ev yellow"></i><i class="ev blue"></i><i class="ev empty"></i>
+          <span class="ev empty"></span><span class="ev yellow"></span><span class="ev blue"></span><span class="ev empty"></span>
         </div>
         <div class="col">
-          <i class="ev blue"></i><i class="ev pink"></i><i class="ev yellow"></i><i class="ev blue"></i>
+          <span class="ev blue"></span><span class="ev pink"></span><span class="ev yellow"></span><span class="ev blue"></span>
         </div>
         <div class="col">
-          <i class="ev yellow"></i><i class="ev empty"></i><i class="ev pink"></i><i class="ev blue"></i>
+          <span class="ev yellow"></span><span class="ev empty"></span><span class="ev pink"></span><span class="ev blue"></span>
         </div>
       </div>
     </div>
 
     <div class="float f1">
       <div><strong>Tenis · Tivoli</strong><span>10:00 – 11:00</span></div>
-      <i class="dot green"></i>
+      <span class="dot green"></span>
     </div>
     <div class="float f2">
       <div><strong>Košarka · Center</strong><span>18:00 – 19:00</span></div>
-      <i class="dot orange"></i>
+      <span class="dot orange"></span>
     </div>
     <div class="float f3">
       <div><strong>Badminton · Koper</strong><span>09:00 – 10:00</span><small>Rezervacija potrjena ✓</small></div>
-      <i class="dot violet"></i>
+      <span class="dot violet"></span>
     </div>
   </div>
 </section>

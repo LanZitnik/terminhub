@@ -1,17 +1,21 @@
 @use 'mixins' as *;
 
-// Zavihki, seznam (.stack), vrstica s številkami (.stats) in oznake (Badge) so skupni.
+// Vrstica s številkami (.stats), seznam (.stack) in oznake (Badge) so skupni;
+// zavihki so Material Tabs, tabela uporabnikov je Material Table.
+
+.tab-body {
+  padding-top: var(--space-4);
+}
 
 .search {
-  min-width: 220px;
+  width: 260px;
 
   @include bp(sm) {
-    min-width: 0;
     width: 100%;
   }
 }
 
-/* ===== Tabele ===== */
+/* ===== Tabele (navadna in Material Table imata enak videz) ===== */
 .table-wrap {
   overflow-x: auto;
 }
@@ -19,6 +23,7 @@
 table {
   width: 100%;
   border-collapse: collapse;
+  background: transparent;
 }
 
 th,
@@ -31,38 +36,44 @@ td {
 
 th {
   font-size: 0.8rem;
+  font-weight: 500;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
-tbody tr:hover {
+tbody tr:hover,
+tr.mat-mdc-row:hover {
   background: var(--color-surface-2);
 }
 
-.danger {
-  margin-left: 0.35rem;
-  border-color: var(--color-danger);
-  color: var(--color-danger);
+.row-actions {
+  padding-top: 0;
+  padding-bottom: 0;
+
+  button {
+    color: var(--color-muted);
+  }
+
+  fa-icon {
+    font-size: 1rem;
+  }
+
+  .danger {
+    color: var(--color-danger);
+  }
 }
 
 /* ===== Obrazca za dodajanje ===== */
-.forms {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+.add-form {
+  max-width: 640px;
   margin-top: var(--space-4);
 
-  .btn {
+  .tab-body > &:first-child {
+    margin-top: 0;
+  }
+
+  button {
     align-self: flex-start;
   }
-
-  @include bp(lg) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.block-title,
-.users {
-  margin-top: var(--space-5);
 }

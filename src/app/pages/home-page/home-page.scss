@@ -41,7 +41,8 @@
   height: 44px;
   border-radius: 10px;
   background: var(--color-surface-2);
-  font-size: 1.2rem;
+  color: var(--color-primary-text);
+  font-size: 1.15rem;
 }
 
 /* ===== Športi ===== */
@@ -102,7 +103,8 @@ app-section-header a {
   height: 44px;
   border-radius: 10px;
   background: var(--color-primary-light);
-  font-size: 1.3rem;
+  color: var(--color-primary-text);
+  font-size: 1.2rem;
 }
 
 .more {

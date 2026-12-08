@@ -28,14 +28,15 @@
   height: 56px;
   border-radius: 50%;
   background: var(--color-primary-light);
-  font-size: 1.6rem;
+  font-size: 1.5rem;
+  color: var(--color-primary-text);
   margin-bottom: var(--space-2);
 }
 
-:host(.tenis) .icon { background: rgba(249, 115, 22, 0.16); }
-:host(.kosarka) .icon { background: rgba(234, 88, 12, 0.2); }
-:host(.badminton) .icon { background: rgba(129, 140, 248, 0.18); }
-:host(.odbojka) .icon { background: rgba(234, 179, 8, 0.16); }
+:host(.tenis) .icon { background: rgba(249, 115, 22, 0.16); color: #fb923c; }
+:host(.kosarka) .icon { background: rgba(234, 88, 12, 0.2); color: #f97316; }
+:host(.badminton) .icon { background: rgba(129, 140, 248, 0.18); color: #a5b4fc; }
+:host(.odbojka) .icon { background: rgba(234, 179, 8, 0.16); color: #facc15; }
 
 .name {
   font-weight: 600;

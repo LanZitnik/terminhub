@@ -1,20 +1,6 @@
-// Zavihki, seznam (.stack) in vrstica s številkami (.stats) so v globalnih slogih.
+// Vrstica s številkami (.stats) in seznam (.stack) sta v globalnih slogih,
+// zavihki so Material Tabs.
 
-/* Števec v zavihku */
-.tab span {
-  display: inline-block;
-  min-width: 1.4rem;
-  padding: 0 0.35rem;
-  border-radius: 999px;
-  background: var(--color-border);
-  font-size: 0.75rem;
-  text-align: center;
-}
-
-.tab.active span {
-  background: var(--color-primary-light);
-}
-
-app-section-header {
-  margin-top: var(--space-5);
+.tab-body {
+  padding-top: var(--space-4);
 }

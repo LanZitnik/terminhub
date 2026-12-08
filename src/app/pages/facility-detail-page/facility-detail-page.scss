@@ -33,6 +33,12 @@
 
   dt {
     font-weight: 500;
+
+    fa-icon {
+      width: 1.1rem;
+      margin-right: 0.3rem;
+      color: var(--color-primary-text);
+    }
   }
 
   dd {
@@ -58,7 +64,7 @@
 }
 
 .date {
-  margin-bottom: var(--space-3);
+  width: 100%;
 }
 
 .slots {

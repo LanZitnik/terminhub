@@ -22,55 +22,54 @@
     </app-stat-card>
   </div>
 
-  <!-- Zavihki so zaenkrat samo vizualni (v 5. tednu Material Tabs). -->
-  <nav class="tabs">
-    <a href="#prihajajoce" class="tab active">Prihajajoče <span>3</span></a>
-    <a href="#pretekle" class="tab">Pretekle <span>2</span></a>
-    <a href="#preklicane" class="tab">Preklicane <span>1</span></a>
-  </nav>
+  <!-- Material Tabs: zavihki zdaj zares preklapljajo med seznami -->
+  <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="200ms">
+    <mat-tab label="Prihajajoče (3)">
+      <div class="stack tab-body">
+        <app-booking-item>
+          <span date>15.<br />dec</span>
+          <span title>Teniško igrišče Tivoli</span>
+          <span details>ponedeljek · 10:00 – 11:00 · 15 €</span>
+        </app-booking-item>
 
-  <app-section-header class="small" id="prihajajoce">Prihajajoče</app-section-header>
-  <div class="stack">
-    <app-booking-item>
-      <span date>15.<br />dec</span>
-      <span title>Teniško igrišče Tivoli</span>
-      <span details>ponedeljek · 10:00 – 11:00 · 15 €</span>
-    </app-booking-item>
+        <app-booking-item>
+          <span date>17.<br />dec</span>
+          <span title>Športna dvorana Center</span>
+          <span details>sreda · 18:00 – 19:00 · 40 €</span>
+        </app-booking-item>
 
-    <app-booking-item>
-      <span date>17.<br />dec</span>
-      <span title>Športna dvorana Center</span>
-      <span details>sreda · 18:00 – 19:00 · 40 €</span>
-    </app-booking-item>
+        <app-booking-item>
+          <span date>20.<br />dec</span>
+          <span title>Badminton center Koper</span>
+          <span details>sobota · 09:00 – 10:00 · 12 €</span>
+        </app-booking-item>
+      </div>
+    </mat-tab>
 
-    <app-booking-item>
-      <span date>20.<br />dec</span>
-      <span title>Badminton center Koper</span>
-      <span details>sobota · 09:00 – 10:00 · 12 €</span>
-    </app-booking-item>
-  </div>
+    <mat-tab label="Pretekle (2)">
+      <div class="stack tab-body">
+        <app-booking-item class="past">
+          <span date>2.<br />dec</span>
+          <span title>Teniško igrišče Tivoli</span>
+          <span details>torek · 17:00 – 18:00 · 18 €</span>
+        </app-booking-item>
 
-  <app-section-header class="small" id="pretekle">Pretekle</app-section-header>
-  <div class="stack">
-    <app-booking-item class="past">
-      <span date>2.<br />dec</span>
-      <span title>Teniško igrišče Tivoli</span>
-      <span details>torek · 17:00 – 18:00 · 18 €</span>
-    </app-booking-item>
+        <app-booking-item class="past">
+          <span date>28.<br />nov</span>
+          <span title>Nogometno igrišče Bežigrad</span>
+          <span details>petek · 20:00 – 21:00 · 60 €</span>
+        </app-booking-item>
+      </div>
+    </mat-tab>
 
-    <app-booking-item class="past">
-      <span date>28.<br />nov</span>
-      <span title>Nogometno igrišče Bežigrad</span>
-      <span details>petek · 20:00 – 21:00 · 60 €</span>
-    </app-booking-item>
-  </div>
-
-  <app-section-header class="small" id="preklicane">Preklicane</app-section-header>
-  <div class="stack">
-    <app-booking-item class="cancelled">
-      <span date>25.<br />nov</span>
-      <span title>Odbojka na mivki Kranj</span>
-      <span details>torek · 16:00 – 17:00 · 20 €</span>
-    </app-booking-item>
-  </div>
+    <mat-tab label="Preklicane (1)">
+      <div class="stack tab-body">
+        <app-booking-item class="cancelled">
+          <span date>25.<br />nov</span>
+          <span title>Odbojka na mivki Kranj</span>
+          <span details>torek · 16:00 – 17:00 · 20 €</span>
+        </app-booking-item>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
 </section>

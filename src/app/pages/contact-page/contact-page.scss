@@ -24,6 +24,11 @@
     font-size: var(--fs-base);
     color: var(--color-primary-text);
     margin-bottom: var(--space-1);
+
+    fa-icon {
+      width: 1.1rem;
+      margin-right: 0.3rem;
+    }
   }
 
   p {

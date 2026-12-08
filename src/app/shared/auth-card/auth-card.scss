@@ -62,8 +62,9 @@
   font-size: var(--fs-lg);
 }
 
-.auth-side li span {
-  font-weight: 600;
+.auth-side li fa-icon {
+  color: var(--color-primary-text);
+  margin-top: 0.15rem;
 }
 
 @include bp(md) {

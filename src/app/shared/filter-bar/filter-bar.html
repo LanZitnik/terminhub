@@ -1,33 +1,36 @@
-<!-- Filtri so zaenkrat samo vizualni; polja uporabljajo globalni slog .form-field -->
+<!-- Filtri so zaenkrat samo vizualni (Material form field, select in input) -->
 <div class="filter-bar">
-  <label class="form-field">
-    Šport
-    <select>
-      <option>Vsi športi</option>
-      <option>Nogomet</option>
-      <option>Košarka</option>
-      <option>Tenis</option>
-      <option>Badminton</option>
-      <option>Odbojka</option>
-    </select>
-  </label>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Šport</mat-label>
+    <mat-select value="vsi">
+      <mat-option value="vsi">Vsi športi</mat-option>
+      <mat-option value="nogomet">Nogomet</mat-option>
+      <mat-option value="kosarka">Košarka</mat-option>
+      <mat-option value="tenis">Tenis</mat-option>
+      <mat-option value="badminton">Badminton</mat-option>
+      <mat-option value="odbojka">Odbojka</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-  <label class="form-field">
-    Lokacija
-    <select>
-      <option>Vse lokacije</option>
-      <option>Ljubljana</option>
-      <option>Maribor</option>
-      <option>Celje</option>
-      <option>Kranj</option>
-      <option>Koper</option>
-    </select>
-  </label>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Lokacija</mat-label>
+    <mat-select value="vse">
+      <mat-option value="vse">Vse lokacije</mat-option>
+      <mat-option value="ljubljana">Ljubljana</mat-option>
+      <mat-option value="maribor">Maribor</mat-option>
+      <mat-option value="celje">Celje</mat-option>
+      <mat-option value="kranj">Kranj</mat-option>
+      <mat-option value="koper">Koper</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-  <label class="form-field">
-    Najvišja cena (€/h)
-    <input type="number" placeholder="npr. 30" />
-  </label>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Najvišja cena</mat-label>
+    <input matInput type="number" placeholder="npr. 30" />
+    <span matTextSuffix>€/h</span>
+  </mat-form-field>
 
-  <button class="btn btn-primary" type="button">Išči</button>
+  <button matButton="filled" type="button" class="search-btn">
+    <fa-icon [icon]="icons.search" /> Išči
+  </button>
 </div>

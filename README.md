@@ -212,10 +212,12 @@ Mixini v `src/styles/_mixins.scss` so na voljo vsem komponentam z `@use 'mixins'
 |---|---|
 | `bp(sm \| md \| lg)` | enotne točke preloma (600 / 800 / 960 px) namesto ročnih `@media` |
 | `surface-card` | temna kartica (ozadje, rob, zaobljenost, senca) |
-| `input-base` | videz vnosnih polj (globalni `.form-field` in `.input`) |
+| `input-base` | videz samostojnih vnosnih polj (globalni `.input`, npr. razvrščanje) |
 | `pill` | oblika kapsule za oznake |
 
-Globalni razredi v `styles.scss`: `.container`, `.section`, `.grid`, `.stats` (`.stats-3`), `.stack`, `.tabs`/`.tab`, `.panel`, `.btn` (`-primary`, `-outline`, `-small`, `-block`), `.form`, `.form-row`, `.form-field`, `.input`, `.checkbox`.
+Globalni razredi v `styles.scss`: `.container`, `.section`, `.grid`, `.stats` (`.stats-3`), `.stack`, `.panel`, `.muted`, `.form`, `.form-row`, `.input`, `.field-icon` (ikona pred vnosnim poljem), `.submit` (gumb čez celo širino). Lastni gumbi, zavihki in vnosna polja (`.btn`, `.tabs`, `.form-field`, `.checkbox`) so bili v 5. tednu odstranjeni, ker jih nadomeščajo komponente Angular Material.
+
+Tema Angular Material je nastavljena na vrhu `styles.scss`: `mat.theme` (temna tema M3, pisava Rubik), `mat.theme-overrides` (barve ploskev in obrob, usklajene z našimi CSS spremenljivkami) in `mat.button-overrides` (modri polni gumbi `#0b78d0`).
 
 ## Uporabljene tehnologije
 
@@ -223,8 +225,8 @@ Globalni razredi v `styles.scss`: `.container`, `.section`, `.grid`, `.stats` (`
 |---|---|
 | Čelni del | Angular 20, TypeScript, HTML, SCSS |
 | Pisava | Rubik (Google Fonts) |
-| UI komponente (5. teden) | Angular Material (toolbar, button, card, form field/input, select, datepicker, tabs, table) |
-| Ikone (5. teden) | Font Awesome prek `@fortawesome/angular-fontawesome` (uvoz v TypeScriptu, prikaz z `<fa-icon>`) |
+| UI komponente | Angular Material 20 (M3, temna tema): Button in Icon Button, Menu, Form Field + Input, Select, Checkbox, Datepicker, Tabs, Table |
+| Ikone | Font Awesome 7 (`@fortawesome/angular-fontawesome`, `free-solid-svg-icons`): uvoz v TypeScriptu, prikaz z `<fa-icon>` |
 | Orodja | Git/GitHub, Visual Studio Code, Figma ali papir (osnutki), Markdown (načrt dela) |
 | Predvideno za kasneje | Node.js (Express), podatkovna baza (PostgreSQL ali MongoDB), JWT avtentikacija |
 
@@ -323,7 +325,37 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 
 ### 5. teden
 
-*(izpolnite med delom)*
+- **Načrtovano:** namestitev Angular Material in Font Awesome, uporaba vsaj 4 vrst Material komponent in vsaj 5 ikon, poenoten videz uporabniškega vmesnika.
+- **Izdelano:**
+  - `ng add @angular/material` (različica 20) in ročno nastavljena **temna tema M3** (`mat.theme` s pisavo Rubik + `mat.theme-overrides` in `mat.button-overrides`), da se Material komponente ujemajo z obstoječimi barvami; v `app.config.ts` dodana `provideNativeDateAdapter()` in slovenski jezik datumov (`MAT_DATE_LOCALE = 'sl-SI'`);
+  - **uporabljene Material komponente (8 vrst):**
+
+    | Komponenta | Kje |
+    |---|---|
+    | Button (`matButton` filled/outlined), Icon Button | glava, hero, kartice igrišč, termini, rezervacije, obrazci, admin |
+    | Menu | mobilni meni v glavi (gumb s tremi črtami) |
+    | Form Field + Input | filtri, prijava, registracija, kontakt, iskanje in obrazci v adminu |
+    | Select | filtri (šport, lokacija), kontakt (zadeva), admin (šport, igrišče, dolžina termina) |
+    | Checkbox | prijava (zapomni si me), registracija (pogoji uporabe) |
+    | Datepicker | izbira datuma na podrobnostih igrišča, dodajanje terminov v adminu |
+    | Tabs | moje rezervacije (prihajajoče/pretekle/preklicane), admin (igrišča/termini/rezervacije/uporabniki) – zavihki zdaj zares preklapljajo |
+    | Table | tabela uporabnikov v adminu (podatki v polju `users` v TypeScriptu) |
+
+  - **Font Awesome:** ikone se uvozijo v TypeScriptu komponente (npr. `import { faClock } from '@fortawesome/free-solid-svg-icons'`), shranijo v objekt `icons` in prikažejo z `<fa-icon [icon]="icons.clock" />`; uporabljenih je več kot 30 ikon, med drugim:
+    - glava in noga: `faBars`, `faRightToBracket`, `faUserPlus`, `faEnvelope`, `faPhone`, `faLocationDot`;
+    - športi (namesto emojijev): `faFutbol`, `faBasketball`, `faTableTennisPaddleBall`, `faFeatherPointed`, `faVolleyball`;
+    - prednosti in ciljne skupine: `faCalendarDays`, `faMobileScreen`, `faBolt`, `faPersonRunning`, `faBuilding`;
+    - obrazci in akcije: `faMagnifyingGlass`, `faLock`, `faUser`, `faPaperPlane`, `faClock`, `faXmark`, `faPen`, `faTrash`, `faPlus`, `faArrowLeft`, `faArrowRight`, `faCircleCheck`;
+  - vse emoji ikone in lastni HTML gumbi, zavihki, potrditvena polja ter vnosna polja zamenjani z Material komponentami oziroma `<fa-icon>`; neuporabljeni globalni slogi (`.btn*`, `.tabs`, `.form-field`, `.checkbox`, `.form-hint`) odstranjeni;
+  - mobilni meni: pod 960 px se navigacija skrije in pokaže gumb, ki odpre Material Menu;
+  - povečana omejitev velikosti paketa v `angular.json` (Material poveča začetni paket na približno 1 MB);
+  - preverjen prikaz vseh strani pri 1280 px in 500 px, vključno z vsemi zavihki.
+- **Težave:**
+  - `ng add` je v `styles.scss` vstavil svetlo temo pred `@use 'mixins'` (Sass zahteva vse `@use` na začetku) ter v `index.html` dodal pisavi Roboto in Material Icons, ki ju ne uporabljamo – tema prepisana na temno, odvečne povezave odstranjene;
+  - v temni temi M3 je primarna barva svetlo modra, polni gumbi pa so bili zato skoraj beli – rešeno z `mat.button-overrides` (ozadje `#0b78d0`, bel napis);
+  - reža `[icon]` v `SportTile` se je ujela z vhodom `icon` komponente `<fa-icon>` – reža preimenovana v `[tile-icon]`;
+  - Font Awesome nima ikone za badminton žogico – uporabljena ikona peresa (`faFeatherPointed`), za tenis lopar (`faTableTennisPaddleBall`).
+- **Sledi:** 6. teden: končno preverjanje zagona in prevajanja, posnetki zaslona, končni README, predstavitev in oddaja.
 
 ### 6. teden
 

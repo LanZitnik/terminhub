@@ -6,22 +6,24 @@
 
   <!-- Obrazec je v tej fazi samo vizualni; prava prijava (JWT) je načrtovana za kasneje. -->
   <form class="form" novalidate>
-    <label class="form-field">
-      E-pošta
-      <input type="email" placeholder="ime@primer.si" autocomplete="email" />
-    </label>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>E-pošta</mat-label>
+      <fa-icon matPrefix class="field-icon" [icon]="icons.email" />
+      <input matInput type="email" placeholder="ime@primer.si" autocomplete="email" />
+    </mat-form-field>
 
-    <label class="form-field">
-      Geslo
-      <input type="password" placeholder="Vnesi geslo" autocomplete="current-password" />
-    </label>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Geslo</mat-label>
+      <fa-icon matPrefix class="field-icon" [icon]="icons.password" />
+      <input matInput type="password" autocomplete="current-password" />
+    </mat-form-field>
 
     <div class="options">
-      <label class="checkbox"><input type="checkbox" /> Zapomni si me</label>
+      <mat-checkbox>Zapomni si me</mat-checkbox>
       <a href="#" class="forgot">Pozabljeno geslo?</a>
     </div>
 
-    <button class="btn btn-primary btn-block" type="button">Prijava</button>
+    <button matButton="filled" class="submit" type="button">Prijava</button>
   </form>
 
   <span footer>Še nimaš računa? <a routerLink="/registracija">Registriraj se</a></span>

@@ -3,13 +3,17 @@
 .filter-bar {
   @include surface-card;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-4);
 
-  .form-field {
+  mat-form-field {
     flex: 1;
+  }
+
+  .search-btn {
+    height: 56px;
   }
 
   @include bp(md) {

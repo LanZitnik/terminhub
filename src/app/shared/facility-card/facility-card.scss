@@ -53,6 +53,11 @@
 .location {
   margin: 0;
   color: var(--color-muted);
+
+  fa-icon {
+    color: var(--color-primary-text);
+    margin-right: 0.2rem;
+  }
 }
 
 .card-footer {

@@ -4,7 +4,7 @@
 </app-page-title>
 
 <section class="section container">
-  <a routerLink="/igrisca" class="back">← Nazaj na seznam igrišč</a>
+  <a routerLink="/igrisca" class="back"><fa-icon [icon]="icons.back" /> Nazaj na seznam igrišč</a>
 
   <div class="detail">
     <div class="info panel">
@@ -15,10 +15,10 @@
         Na voljo so garderobe s tuši in brezplačno parkirišče ob objektu.
       </p>
       <dl class="facts">
-        <dt>Naslov</dt><dd>Celovška cesta 25, Ljubljana</dd>
-        <dt>Podlaga</dt><dd>pesek</dd>
-        <dt>Odprto</dt><dd>vsak dan 8:00 – 22:00</dd>
-        <dt>Cena</dt><dd>15 €/h (po 18. uri 18 €/h)</dd>
+        <dt><fa-icon [icon]="icons.location" /> Naslov</dt><dd>Celovška cesta 25, Ljubljana</dd>
+        <dt><fa-icon [icon]="icons.surface" /> Podlaga</dt><dd>pesek</dd>
+        <dt><fa-icon [icon]="icons.hours" /> Odprto</dt><dd>vsak dan 8:00 – 22:00</dd>
+        <dt><fa-icon [icon]="icons.price" /> Cena</dt><dd>15 €/h (po 18. uri 18 €/h)</dd>
       </dl>
 
       <h3>Oprema in storitve</h3>
@@ -40,10 +40,13 @@
 
     <div class="booking panel">
       <h2>Izberi termin</h2>
-      <label class="form-field date">
-        Datum
-        <input type="date" value="2026-12-15" />
-      </label>
+      <!-- Material Datepicker -->
+      <mat-form-field appearance="outline" class="date">
+        <mat-label>Datum</mat-label>
+        <input matInput [matDatepicker]="picker" [value]="selectedDate" [min]="today" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+      </mat-form-field>
 
       <div class="slots">
         <app-time-slot>08:00 – 09:00</app-time-slot>
@@ -55,8 +58,8 @@
       </div>
 
       <div class="legend">
-        <span><i class="dot free"></i> prost termin</span>
-        <span><i class="dot busy"></i> zaseden termin</span>
+        <span><span class="dot free"></span> prost termin</span>
+        <span><span class="dot busy"></span> zaseden termin</span>
       </div>
     </div>
   </div>

@@ -10,11 +10,11 @@
 
   <div class="card-body">
     <h3 class="title"><ng-content select="[title]" /></h3>
-    <p class="location"><ng-content select="[location]" /></p>
+    <p class="location"><fa-icon [icon]="icons.location" /> <ng-content select="[location]" /></p>
   </div>
 
   <div class="card-footer">
     <span class="price"><ng-content select="[price]" /></span>
-    <a routerLink="/igrisca/1" class="btn btn-outline btn-small">Podrobnosti</a>
+    <a matButton="outlined" routerLink="/igrisca/1">Podrobnosti</a>
   </div>
 </article>

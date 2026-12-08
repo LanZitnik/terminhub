@@ -71,31 +71,33 @@
 
 .actions {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-/* Tablica in telefon: navigacija se premakne v drugo vrstico in se drsi vodoravno */
+.menu-btn {
+  display: none;
+  color: var(--color-heading);
+}
+
+/* Tablica in telefon: navigacijo zamenja meni (Material Menu) */
 @include bp(lg) {
-  .header-inner {
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    padding-top: 0.6rem;
+  .nav {
+    display: none;
   }
 
   .actions {
     margin-left: auto;
   }
 
-  .nav {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: flex-start;
-    gap: 1.25rem;
-    overflow-x: auto;
-    padding-bottom: 0.6rem;
+  .menu-btn {
+    display: inline-flex;
+  }
+}
 
-    a {
-      white-space: nowrap;
-    }
+/* Telefon: gumb Prijava je v meniju */
+@include bp(sm) {
+  .login {
+    display: none;
   }
 }

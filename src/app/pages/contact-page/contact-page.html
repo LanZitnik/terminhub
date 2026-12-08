@@ -11,50 +11,50 @@
     <!-- Obrazec je v tej fazi samo vizualni. -->
     <form class="form" novalidate>
       <div class="form-row">
-        <label class="form-field">
-          Ime in priimek
-          <input type="text" placeholder="Janez Novak" />
-        </label>
-        <label class="form-field">
-          E-pošta
-          <input type="email" placeholder="ime@primer.si" />
-        </label>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Ime in priimek</mat-label>
+          <input matInput placeholder="Janez Novak" />
+        </mat-form-field>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>E-pošta</mat-label>
+          <input matInput type="email" placeholder="ime@primer.si" />
+        </mat-form-field>
       </div>
 
-      <label class="form-field">
-        Zadeva
-        <select>
-          <option>Splošno vprašanje</option>
-          <option>Težava z rezervacijo</option>
-          <option>Dodajanje igrišča (za upravljavce)</option>
-          <option>Drugo</option>
-        </select>
-      </label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Zadeva</mat-label>
+        <mat-select value="splosno">
+          <mat-option value="splosno">Splošno vprašanje</mat-option>
+          <mat-option value="rezervacija">Težava z rezervacijo</mat-option>
+          <mat-option value="igrisce">Dodajanje igrišča (za upravljavce)</mat-option>
+          <mat-option value="drugo">Drugo</mat-option>
+        </mat-select>
+      </mat-form-field>
 
-      <label class="form-field">
-        Sporočilo
-        <textarea placeholder="Napiši sporočilo ..."></textarea>
-      </label>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Sporočilo</mat-label>
+        <textarea matInput rows="5" placeholder="Napiši sporočilo ..."></textarea>
+      </mat-form-field>
 
-      <button class="btn btn-primary send" type="button">Pošlji sporočilo</button>
+      <button matButton="filled" class="send" type="button"><fa-icon [icon]="icons.send" /> Pošlji sporočilo</button>
     </form>
   </div>
 
   <div class="info">
     <div class="panel">
-      <h3>E-pošta</h3>
+      <h3><fa-icon [icon]="icons.email" /> E-pošta</h3>
       <p>info&#64;terminhub.si</p>
     </div>
     <div class="panel">
-      <h3>Telefon</h3>
+      <h3><fa-icon [icon]="icons.phone" /> Telefon</h3>
       <p>+386 1 234 56 78</p>
     </div>
     <div class="panel">
-      <h3>Naslov</h3>
+      <h3><fa-icon [icon]="icons.location" /> Naslov</h3>
       <p>Trg republike 1, 1000 Ljubljana</p>
     </div>
     <div class="panel">
-      <h3>Delovni čas</h3>
+      <h3><fa-icon [icon]="icons.hours" /> Delovni čas</h3>
       <p>pon – pet, 8:00 – 16:00</p>
     </div>
   </div>

@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
+import { MatTabsModule } from '@angular/material/tabs';
 import { PageTitle } from '../../shared/page-title/page-title';
 import { BookingItem } from '../../shared/booking-item/booking-item';
 import { StatCard } from '../../shared/stat-card/stat-card';
-import { SectionHeader } from '../../shared/section-header/section-header';
 
 @Component({
   selector: 'app-my-bookings-page',
-  imports: [PageTitle, BookingItem, StatCard, SectionHeader],
+  imports: [MatTabsModule, PageTitle, BookingItem, StatCard],
   templateUrl: './my-bookings-page.html',
   styleUrl: './my-bookings-page.scss',
 })

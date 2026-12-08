@@ -58,11 +58,11 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Namestitev Angular Material | `ng add @angular/material@20`, izbira teme | 5. 1. 2027 | Načrtovano |
-| Material komponente | Vsaj 4 vrste: toolbar, button, card, form field/input, tabs, table | 8. 1. 2027 | Načrtovano |
-| Namestitev Font Awesome | `@fortawesome/angular-fontawesome` in paketi ikon | 6. 1. 2027 | Načrtovano |
-| Ikone | Vsaj 5 ikon, uvoz v TypeScript, prikaz z `<fa-icon>` | 9. 1. 2027 | Načrtovano |
-| Posodobitev README | Dnevnik 5. tedna | 10. 1. 2027 | Načrtovano |
+| Namestitev Angular Material | `ng add @angular/material@20`, izbira teme | 5. 1. 2027 | Zaključeno |
+| Material komponente | Vsaj 4 vrste: button, menu, form field/input, select, checkbox, datepicker, tabs, table | 8. 1. 2027 | Zaključeno |
+| Namestitev Font Awesome | `@fortawesome/angular-fontawesome` in paketi ikon | 6. 1. 2027 | Zaključeno |
+| Ikone | Vsaj 5 ikon, uvoz v TypeScript, prikaz z `<fa-icon>` | 9. 1. 2027 | Zaključeno |
+| Posodobitev README | Dnevnik 5. tedna | 10. 1. 2027 | Zaključeno |
 
 ## 6. teden – Zaključek in oddaja (rok: 17. 1. 2027)
 
