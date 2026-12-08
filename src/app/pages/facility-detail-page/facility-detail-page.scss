@@ -1,22 +1,28 @@
+@use 'mixins' as *;
+
 .back {
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-3);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .detail {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  gap: var(--space-4);
   align-items: start;
+
+  @include bp(md) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .image {
   height: 220px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: linear-gradient(135deg, #b3611d, #5c2c0c);
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-3);
 }
 
 .facts {
@@ -24,17 +30,18 @@
   grid-template-columns: max-content 1fr;
   gap: var(--space-1) var(--space-3);
   margin: 0 0 var(--space-4);
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--color-muted);
+  }
 }
 
-.facts dt {
-  font-weight: 600;
-}
-
-.facts dd {
-  margin: 0;
-  color: var(--color-muted);
-}
-
+/* Oprema – seznam oznak (Badge) */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -44,19 +51,20 @@
   margin: 0 0 var(--space-4);
 }
 
-.chips li {
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  background: var(--color-primary-light);
-  color: var(--color-primary-text);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-}
-
 .rules {
   padding-left: 1.1rem;
   margin: 0;
   color: var(--color-muted);
+}
+
+.date {
+  margin-bottom: var(--space-3);
+}
+
+.slots {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
 .legend {
@@ -73,56 +81,16 @@
   height: 10px;
   border-radius: 50%;
   margin-right: var(--space-1);
-}
 
-.dot.free {
-  background: var(--color-primary);
-}
+  &.free {
+    background: var(--color-primary);
+  }
 
-.dot.busy {
-  background: var(--color-border);
+  &.busy {
+    background: var(--color-border);
+  }
 }
 
 .similar {
   padding-top: 0;
-}
-
-app-facility-card h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.25rem;
-}
-
-app-facility-card p {
-  margin: 0;
-}
-
-.date {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  margin-bottom: 1rem;
-}
-
-.date input {
-  font: inherit;
-  padding: 0.5rem 0.6rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface-2);
-  color: var(--color-text);
-  color-scheme: dark;
-}
-
-.slots {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-@media (max-width: 800px) {
-  .detail {
-    grid-template-columns: 1fr;
-  }
 }

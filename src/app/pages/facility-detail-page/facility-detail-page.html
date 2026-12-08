@@ -23,11 +23,11 @@
 
       <h3>Oprema in storitve</h3>
       <ul class="chips">
-        <li>Razsvetljava</li>
-        <li>Garderobe</li>
-        <li>Tuši</li>
-        <li>Parkirišče</li>
-        <li>Izposoja loparjev</li>
+        <li><app-badge class="primary">Razsvetljava</app-badge></li>
+        <li><app-badge class="primary">Garderobe</app-badge></li>
+        <li><app-badge class="primary">Tuši</app-badge></li>
+        <li><app-badge class="primary">Parkirišče</app-badge></li>
+        <li><app-badge class="primary">Izposoja loparjev</app-badge></li>
       </ul>
 
       <h3>Pravila</h3>
@@ -40,8 +40,8 @@
 
     <div class="booking panel">
       <h2>Izberi termin</h2>
-      <label class="date">
-        <span>Datum</span>
+      <label class="form-field date">
+        Datum
         <input type="date" value="2026-12-15" />
       </label>
 
@@ -63,26 +63,26 @@
 </section>
 
 <section class="section container similar">
-  <h2>Podobna igrišča</h2>
+  <app-section-header>Podobna igrišča</app-section-header>
   <div class="grid">
     <app-facility-card class="tenis">
       <span sport>Tenis</span>
-      <h3>Tenis klub Celje</h3>
-      <p class="muted">Celje · trda podlaga</p>
+      <span title>Tenis klub Celje</span>
+      <span location>Celje · trda podlaga</span>
       <span price>14 €/h</span>
     </app-facility-card>
 
     <app-facility-card class="tenis">
       <span sport>Tenis</span>
-      <h3>Teniški center Kranj</h3>
-      <p class="muted">Kranj · pokrita igrišča</p>
+      <span title>Teniški center Kranj</span>
+      <span location>Kranj · pokrita igrišča</span>
       <span price>18 €/h</span>
     </app-facility-card>
 
     <app-facility-card class="badminton">
       <span sport>Badminton</span>
-      <h3>Badminton center Koper</h3>
-      <p class="muted">Koper · 4 igrišča</p>
+      <span title>Badminton center Koper</span>
+      <span location>Koper · 4 igrišča</span>
       <span price>12 €/h</span>
     </app-facility-card>
   </div>

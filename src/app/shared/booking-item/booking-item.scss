@@ -1,15 +1,14 @@
+@use 'mixins' as *;
+
 :host {
   display: block;
 }
 
 .booking {
+  @include surface-card;
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 0.9rem 1.1rem;
 }
 
@@ -30,72 +29,72 @@
   flex: 1;
 }
 
-.badge {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
+.title {
+  font-size: 1.05rem;
+  margin: 0;
 }
 
-.badge-active {
-  background: var(--color-primary-light);
-  color: var(--color-primary-text);
-}
-
-.badge-past {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.badge-cancelled {
-  background: var(--color-danger-light);
-  color: var(--color-danger);
-}
-
-/* privzeto: aktivna rezervacija */
-.badge-past,
-.badge-cancelled {
-  display: none;
-}
-
-/* zaključena rezervacija */
-:host(.past) .date-box {
-  background: var(--color-surface-2);
+.details {
+  margin: 0;
   color: var(--color-muted);
-}
-
-:host(.past) .badge-active,
-:host(.cancelled) .badge-active,
-:host(.past) .cancel,
-:host(.cancelled) .cancel {
-  display: none;
-}
-
-:host(.past) .badge-past,
-:host(.cancelled) .badge-cancelled {
-  display: inline;
-}
-
-/* preklicana rezervacija */
-:host(.cancelled) .booking {
-  opacity: 0.7;
-}
-
-:host(.cancelled) .date-box {
-  background: var(--color-danger-light);
-  color: var(--color-danger);
 }
 
 .cancel {
   border-color: var(--color-danger);
   color: var(--color-danger);
+
+  &:hover {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
 }
 
-.cancel:hover {
-  background: var(--color-danger-light);
+/* ===== Stanja ===== */
+
+/* privzeto: aktivna rezervacija */
+.state-past,
+.state-cancelled {
+  display: none;
 }
 
-@media (max-width: 600px) {
+:host(.past),
+:host(.cancelled) {
+  .state-active,
+  .cancel {
+    display: none;
+  }
+}
+
+/* zaključena */
+:host(.past) {
+  .state-past {
+    display: inline-block;
+  }
+
+  .date-box {
+    background: var(--color-surface-2);
+    color: var(--color-muted);
+  }
+}
+
+/* preklicana */
+:host(.cancelled) {
+  .state-cancelled {
+    display: inline-block;
+  }
+
+  .booking {
+    opacity: 0.7;
+  }
+
+  .date-box {
+    background: var(--color-danger-light);
+    color: var(--color-danger);
+  }
+}
+
+@include bp(sm) {
   .booking {
     flex-wrap: wrap;
   }
@@ -104,7 +103,7 @@
     flex-basis: calc(100% - 80px);
   }
 
-  .badge {
+  app-badge {
     margin-left: 80px;
   }
 }

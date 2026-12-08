@@ -1,58 +1,17 @@
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
+@use 'mixins' as *;
 
-/* Zavihki */
-.tabs {
-  display: flex;
-  gap: var(--space-1);
-  border-bottom: 2px solid var(--color-border);
-  margin-bottom: var(--space-4);
-  overflow-x: auto;
-}
-
-.tab {
-  padding: var(--space-2) var(--space-3);
-  color: var(--color-muted);
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -2px;
-}
-
-.tab.active {
-  color: var(--color-primary-text);
-  border-bottom-color: var(--color-primary);
-}
-
-/* Tabele */
-.panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
-
-.panel-head h2 {
-  margin: 0;
-}
+// Zavihki, seznam (.stack), vrstica s številkami (.stats) in oznake (Badge) so skupni.
 
 .search {
-  font: inherit;
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
   min-width: 220px;
-  background: var(--color-surface-2);
-  color: var(--color-text);
-  color-scheme: dark;
+
+  @include bp(sm) {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
+/* ===== Tabele ===== */
 .table-wrap {
   overflow-x: auto;
 }
@@ -70,10 +29,6 @@ td {
   white-space: nowrap;
 }
 
-tbody tr:hover {
-  background: var(--color-surface-2);
-}
-
 th {
   font-size: 0.8rem;
   color: var(--color-muted);
@@ -81,32 +36,8 @@ th {
   letter-spacing: 0.03em;
 }
 
-.status,
-.role {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-}
-
-.status.on {
-  background: var(--color-primary-light);
-  color: var(--color-primary-text);
-}
-
-.status.off {
+tbody tr:hover {
   background: var(--color-surface-2);
-  color: var(--color-muted);
-}
-
-.role {
-  background: rgba(129, 140, 248, 0.18);
-  color: #a5b4fc;
-}
-
-.role.admin {
-  background: var(--color-accent-light);
-  color: var(--color-accent);
 }
 
 .danger {
@@ -115,58 +46,23 @@ th {
   color: var(--color-danger);
 }
 
-/* Obrazca */
+/* ===== Obrazca za dodajanje ===== */
 .forms {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
   margin-top: var(--space-4);
-}
 
-.forms .btn {
-  align-self: flex-start;
-}
-
-.block-title {
-  margin-top: var(--space-5);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-app-booking-item h3 {
-  font-size: 1.05rem;
-  margin: 0;
-}
-
-app-booking-item p {
-  margin: 0;
-}
-
-.users {
-  margin-top: var(--space-5);
-}
-
-@media (max-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
+  .btn {
+    align-self: flex-start;
   }
 
-  .forms {
+  @include bp(lg) {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 600px) {
-  .panel-head {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .search {
-    min-width: 0;
-  }
+.block-title,
+.users {
+  margin-top: var(--space-5);
 }

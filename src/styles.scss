@@ -1,5 +1,7 @@
 /* ===== TerminHub – globalni slogi (temna tema) ===== */
 
+@use 'mixins' as *;
+
 :root {
   /* osnovne ploskve */
   --color-bg: #1c1c1c;
@@ -47,14 +49,6 @@
   --radius-sm: 8px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   --font: "Rubik", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-}
-
-/* Mixin za temno kartico – uporabljen v več razredih spodaj */
-@mixin surface-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 * {
@@ -128,12 +122,73 @@ a {
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 
-  @media (max-width: 900px) {
+  @include bp(lg) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (max-width: 600px) {
+  @include bp(sm) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Vrstica kartic s številkami (StatCard): 4 stolpci → 2 → 1; .stats-3 za 3 stolpce */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+
+  &.stats-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  @include bp(lg) {
+    &,
+    &.stats-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include bp(sm) {
+    &,
+    &.stats-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* Navpičen seznam elementov z enakim razmikom (npr. rezervacije) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Zavihki (vizualni; v 5. tednu jih zamenjajo Material Tabs) */
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+}
+
+.tab {
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-muted);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+
+  &:hover {
+    color: var(--color-heading);
+  }
+
+  &.active {
+    color: var(--color-primary-text);
+    border-bottom-color: var(--color-primary);
   }
 }
 
@@ -199,6 +254,16 @@ a {
   gap: var(--space-3);
 }
 
+/* Samostojno vnosno polje izven obrazca (iskanje, razvrščanje) */
+.input {
+  @include input-base;
+
+  &.input-small {
+    padding: 0.35rem 0.7rem;
+    font-size: var(--fs-sm);
+  }
+}
+
 /* Dve polji v isti vrstici; na telefonu eno pod drugim */
 .form-row {
   display: grid;
@@ -218,25 +283,7 @@ a {
   input,
   select,
   textarea {
-    font: inherit;
-    font-size: var(--fs-base);
-    font-weight: 400;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    background: var(--color-surface-2);
-    color: var(--color-text);
-    color-scheme: dark;
-
-    &::placeholder {
-      color: #7a7a7a;
-    }
-
-    &:focus {
-      outline: none;
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px var(--color-primary-light);
-    }
+    @include input-base;
   }
 
   textarea {
@@ -265,7 +312,7 @@ a {
   }
 }
 
-@media (max-width: 600px) {
+@include bp(sm) {
   .form-row {
     grid-template-columns: 1fr;
   }

@@ -48,11 +48,11 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Pregled podvajanja | Poiskati ponavljajočo se HTML/SCSS kodo | 29. 12. 2026 | Načrtovano |
-| Skupne komponente | Izločiti ponavljajoče se dele v komponente v `shared/` | 31. 12. 2026 | Načrtovano |
+| Pregled podvajanja | Poiskati ponavljajočo se HTML/SCSS kodo | 29. 12. 2026 | Zaključeno |
+| Skupne komponente | Badge, SectionHeader; SCSS mixini in globalni razredi | 31. 12. 2026 | Zaključeno |
 | Vizualna hierarhija in UX | Prenova v temno temo, nov hero, gumbi, razmiki | 2. 1. 2027 | Zaključeno |
-| Primerjava z načrtom | Preveriti, ali so izdelani vsi načrtovani prikazi | 3. 1. 2027 | Načrtovano |
-| Posodobitev README | Dnevnik 4. tedna | 3. 1. 2027 | Načrtovano |
+| Primerjava z načrtom | Preveriti, ali so izdelani vsi načrtovani prikazi | 3. 1. 2027 | Zaključeno |
+| Posodobitev README | Dnevnik 4. tedna | 3. 1. 2027 | Zaključeno |
 
 ## 5. teden – Angular Material in Font Awesome (rok: 10. 1. 2027)
 

@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 .header {
   background: rgba(28, 28, 28, 0.85);
   backdrop-filter: blur(10px);
@@ -73,7 +75,7 @@
 }
 
 /* Tablica in telefon: navigacija se premakne v drugo vrstico in se drsi vodoravno */
-@media (max-width: 960px) {
+@include bp(lg) {
   .header-inner {
     flex-wrap: wrap;
     gap: 0.5rem 1rem;

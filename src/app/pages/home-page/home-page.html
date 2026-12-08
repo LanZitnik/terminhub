@@ -20,7 +20,7 @@
 </section>
 
 <section class="section container">
-  <h2>Izberi šport</h2>
+  <app-section-header>Izberi šport</app-section-header>
   <div class="sports">
     <app-sport-tile>
       <span icon>⚽</span>
@@ -51,30 +51,30 @@
 </section>
 
 <section class="section container popular">
-  <div class="section-head">
-    <h2>Priljubljena igrišča</h2>
-    <a routerLink="/igrisca">Vsa igrišča →</a>
-  </div>
+  <app-section-header>
+    Priljubljena igrišča
+    <a action routerLink="/igrisca">Vsa igrišča →</a>
+  </app-section-header>
 
   <div class="grid">
     <app-facility-card class="tenis">
       <span sport>Tenis</span>
-      <h3>Teniško igrišče Tivoli</h3>
-      <p class="muted">Ljubljana · peščena podlaga</p>
+      <span title>Teniško igrišče Tivoli</span>
+      <span location>Ljubljana · peščena podlaga</span>
       <span price>15 €/h</span>
     </app-facility-card>
 
     <app-facility-card class="kosarka">
       <span sport>Košarka</span>
-      <h3>Športna dvorana Center</h3>
-      <p class="muted">Maribor · pokrita dvorana</p>
+      <span title>Športna dvorana Center</span>
+      <span location>Maribor · pokrita dvorana</span>
       <span price>40 €/h</span>
     </app-facility-card>
 
     <app-facility-card>
       <span sport>Nogomet</span>
-      <h3>Nogometno igrišče Bežigrad</h3>
-      <p class="muted">Ljubljana · umetna trava</p>
+      <span title>Nogometno igrišče Bežigrad</span>
+      <span location>Ljubljana · umetna trava</span>
       <span price>60 €/h</span>
     </app-facility-card>
   </div>
@@ -82,7 +82,7 @@
 
 <!-- Za koga je TerminHub? -->
 <section class="section container audience">
-  <h2>Za koga je TerminHub?</h2>
+  <app-section-header>Za koga je TerminHub?</app-section-header>
   <div class="audience-grid">
     <div class="panel">
       <div class="audience-head">

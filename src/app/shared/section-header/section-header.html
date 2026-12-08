@@ -1,0 +1,9 @@
+<!--
+  Naslov razdelka z neobvezno povezavo ali gumbom na desni.
+  Privzeta vsebina – besedilo naslova, [action] – element na desni.
+  Primer: <app-section-header>Priljubljena igrišča <a action routerLink="/igrisca">Vsa igrišča →</a></app-section-header>
+-->
+<div class="section-header">
+  <h2><ng-content /></h2>
+  <div class="action"><ng-content select="[action]" /></div>
+</div>

@@ -37,10 +37,10 @@
 
   <!-- IGRIŠČA -->
   <div class="panel" id="igrisca">
-    <div class="panel-head">
-      <h2>Igrišča</h2>
-      <input class="search" type="search" placeholder="Išči igrišče ..." />
-    </div>
+    <app-section-header>
+      Igrišča
+      <input action class="input input-small search" type="search" placeholder="Išči igrišče ..." />
+    </app-section-header>
 
     <div class="table-wrap">
       <table>
@@ -50,22 +50,22 @@
         <tbody>
           <tr>
             <td>Teniško igrišče Tivoli</td><td>Tenis</td><td>Ljubljana</td><td>15 €</td>
-            <td><span class="status on">aktivno</span></td>
+            <td><app-badge class="success">aktivno</app-badge></td>
             <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
           <tr>
             <td>Športna dvorana Center</td><td>Košarka</td><td>Maribor</td><td>40 €</td>
-            <td><span class="status on">aktivno</span></td>
+            <td><app-badge class="success">aktivno</app-badge></td>
             <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
           <tr>
             <td>Badminton center Koper</td><td>Badminton</td><td>Koper</td><td>12 €</td>
-            <td><span class="status on">aktivno</span></td>
+            <td><app-badge class="success">aktivno</app-badge></td>
             <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
           <tr>
             <td>Odbojka na mivki Kranj</td><td>Odbojka</td><td>Kranj</td><td>20 €</td>
-            <td><span class="status off">zaprto (zima)</span></td>
+            <td><app-badge>zaprto (zima)</app-badge></td>
             <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
         </tbody>
@@ -149,40 +149,40 @@
   </div>
 
   <!-- REZERVACIJE -->
-  <h2 class="block-title" id="rezervacije">Zadnje rezervacije</h2>
-  <div class="list">
+  <app-section-header class="block-title" id="rezervacije">Zadnje rezervacije</app-section-header>
+  <div class="stack">
     <app-booking-item>
       <span date>15.<br />dec</span>
-      <h3>Teniško igrišče Tivoli – Janez Novak</h3>
-      <p class="muted">10:00 – 11:00 · 15 €</p>
+      <span title>Teniško igrišče Tivoli – Janez Novak</span>
+      <span details>10:00 – 11:00 · 15 €</span>
     </app-booking-item>
 
     <app-booking-item>
       <span date>17.<br />dec</span>
-      <h3>Športna dvorana Center – Ana Kovač</h3>
-      <p class="muted">18:00 – 19:00 · 40 €</p>
+      <span title>Športna dvorana Center – Ana Kovač</span>
+      <span details>18:00 – 19:00 · 40 €</span>
     </app-booking-item>
 
     <app-booking-item class="cancelled">
       <span date>14.<br />dec</span>
-      <h3>Badminton center Koper – Luka Horvat</h3>
-      <p class="muted">09:00 – 10:00 · 12 €</p>
+      <span title>Badminton center Koper – Luka Horvat</span>
+      <span details>09:00 – 10:00 · 12 €</span>
     </app-booking-item>
   </div>
 
   <!-- UPORABNIKI -->
   <div class="panel users" id="uporabniki">
-    <h2>Uporabniki</h2>
+    <app-section-header>Uporabniki</app-section-header>
     <div class="table-wrap">
       <table>
         <thead>
           <tr><th>Ime in priimek</th><th>E-pošta</th><th>Vloga</th><th>Rezervacije</th><th>Registriran</th></tr>
         </thead>
         <tbody>
-          <tr><td>Janez Novak</td><td>janez.novak&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>12</td><td>3. 9. 2026</td></tr>
-          <tr><td>Ana Kovač</td><td>ana.kovac&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>5</td><td>21. 10. 2026</td></tr>
-          <tr><td>Luka Horvat</td><td>luka.horvat&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>2</td><td>30. 11. 2026</td></tr>
-          <tr><td>Maja Admin</td><td>admin&#64;terminhub.si</td><td><span class="role admin">administrator</span></td><td>–</td><td>1. 9. 2026</td></tr>
+          <tr><td>Janez Novak</td><td>janez.novak&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>12</td><td>3. 9. 2026</td></tr>
+          <tr><td>Ana Kovač</td><td>ana.kovac&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>5</td><td>21. 10. 2026</td></tr>
+          <tr><td>Luka Horvat</td><td>luka.horvat&#64;primer.si</td><td><app-badge class="violet">uporabnik</app-badge></td><td>2</td><td>30. 11. 2026</td></tr>
+          <tr><td>Maja Admin</td><td>admin&#64;terminhub.si</td><td><app-badge class="accent">administrator</app-badge></td><td>–</td><td>1. 9. 2026</td></tr>
         </tbody>
       </table>
     </div>

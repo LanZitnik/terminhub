@@ -1,0 +1,36 @@
+@use 'mixins' as *;
+
+:host {
+  display: inline-block;
+}
+
+.badge {
+  @include pill;
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+}
+
+:host(.primary) .badge {
+  background: var(--color-primary-light);
+  color: var(--color-primary-text);
+}
+
+:host(.success) .badge {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+:host(.danger) .badge {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+:host(.accent) .badge {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+:host(.violet) .badge {
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
+}

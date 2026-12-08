@@ -1,0 +1,59 @@
+// ===== TerminHub – skupni SCSS mixini =====
+// Uporaba v komponenti:  @use 'mixins' as *;
+// (pot src/styles je dodana v angular.json → stylePreprocessorOptions.includePaths)
+
+// Enotne točke preloma za celotno aplikacijo
+$breakpoints: (
+  sm: 600px,  // telefon
+  md: 800px,  // manjša tablica
+  lg: 960px,  // tablica / manjši prenosnik
+);
+
+// @include bp(md) { ... }  →  @media (max-width: 800px) { ... }
+@mixin bp($name) {
+  @media (max-width: map-get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Temna kartica z robom, zaobljenimi koti in senco
+@mixin surface-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+// Osnovni slog vnosnih polj (input, select, textarea)
+@mixin input-base {
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 400;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  color-scheme: dark;
+
+  &::placeholder {
+    color: #7a7a7a;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+  }
+}
+
+// Majhna oznaka v obliki kapsule
+@mixin pill {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}

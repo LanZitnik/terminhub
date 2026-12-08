@@ -18,40 +18,28 @@
   flex: 1;
 }
 
-.status {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-}
-
-.status-free {
-  background: var(--color-primary-light);
-  color: var(--color-primary-text);
-}
-
 /* Privzeto je termin prost */
-.status-busy {
+.state-busy {
   display: none;
-  background: var(--color-surface-2);
-  color: var(--color-muted);
 }
 
 /* Zaseden termin */
-:host(.busy) .slot {
-  border-left-color: var(--color-border);
-  background: var(--color-surface-2);
-  color: var(--color-muted);
-}
+:host(.busy) {
+  .slot {
+    border-left-color: var(--color-border);
+    background: var(--color-surface-2);
+    color: var(--color-muted);
+  }
 
-:host(.busy) .status-free {
-  display: none;
-}
+  .state-free {
+    display: none;
+  }
 
-:host(.busy) .status-busy {
-  display: inline;
-}
+  .state-busy {
+    display: inline-block;
+  }
 
-:host(.busy) .btn {
-  visibility: hidden;
+  .btn {
+    visibility: hidden;
+  }
 }

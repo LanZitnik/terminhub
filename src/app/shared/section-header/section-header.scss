@@ -1,0 +1,38 @@
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  margin-bottom: var(--space-4);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+h2 {
+  margin: 0;
+}
+
+.action {
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+/* Manjši naslov, npr. podrazdelki znotraj strani */
+:host(.small) h2 {
+  font-size: var(--fs-lg);
+  font-weight: 400;
+}
+
+:host(.small) {
+  margin-bottom: var(--space-3);
+}
+
+@include bp(sm) {
+  .section-header {
+    flex-wrap: wrap;
+  }
+}

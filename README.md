@@ -86,6 +86,7 @@ App
 ├── <router-outlet>
 │   ├── HomePage
 │   │   ├── Hero
+│   │   ├── SectionHeader (×3)
 │   │   ├── SportTile (×5)
 │   │   └── FacilityCard (×3)
 │   ├── FacilitiesPage
@@ -94,7 +95,9 @@ App
 │   │   └── FacilityCard (×več)
 │   ├── FacilityDetailPage
 │   │   ├── PageTitle
-│   │   ├── TimeSlot (×več)
+│   │   ├── Badge (×5)
+│   │   ├── TimeSlot (×več) → Badge
+│   │   ├── SectionHeader
 │   │   └── FacilityCard (×3)
 │   ├── LoginPage
 │   │   └── AuthCard
@@ -103,14 +106,18 @@ App
 │   ├── MyBookingsPage
 │   │   ├── PageTitle
 │   │   ├── StatCard (×3)
-│   │   └── BookingItem (×več)
+│   │   ├── SectionHeader (×3)
+│   │   └── BookingItem (×več) → Badge
 │   ├── AdminPage
 │   │   ├── PageTitle
 │   │   ├── StatCard (×4)
-│   │   └── BookingItem (×več)
+│   │   ├── SectionHeader (×3)
+│   │   ├── Badge (×8)
+│   │   └── BookingItem (×več) → Badge
 │   ├── AboutPage
 │   │   ├── PageTitle
-│   │   └── StatCard (×4)
+│   │   ├── StatCard (×4)
+│   │   └── SectionHeader
 │   └── ContactPage
 │       └── PageTitle
 └── Footer
@@ -140,8 +147,10 @@ App
 | `AuthCard` | `app-auth-card` | Skupni okvir obrazcev za prijavo in registracijo s stranskim pasom prednosti (**večkrat uporabljena**, dodana v 3. tednu) |
 | `StatCard` | `app-stat-card` | Okvirček s številko, oznako in opombo (**večkrat uporabljena**, dodana v 3. tednu) |
 | `SportTile` | `app-sport-tile` | Ploščica športa s številom igrišč (**večkrat uporabljena**, dodana v 3. tednu) |
+| `Badge` | `app-badge` | Oznaka stanja v obliki kapsule; barva z razredom `primary`, `success`, `danger`, `accent`, `violet` (**večkrat uporabljena**, dodana v 4. tednu) |
+| `SectionHeader` | `app-section-header` | Naslov razdelka z neobvezno povezavo ali vnosnim poljem na desni (`[action]`); razred `small` za manjši naslov (**večkrat uporabljena**, dodana v 4. tednu) |
 
-Skupaj: **20 lastnih komponent**, od tega **7 večkrat uporabljenih**, **9 prikazov**.
+Skupaj: **22 lastnih komponent**, od tega **9 večkrat uporabljenih**, **9 prikazov**.
 
 ### Sestavljanje komponent (2. teden)
 
@@ -154,8 +163,8 @@ V 2. tednu še ne uporabljamo `@if`, `@for` in `input()`. Kljub temu so skupne k
 <!-- facilities-page.html -->
 <app-facility-card class="tenis">
   <span sport>Tenis</span>
-  <h3>Teniško igrišče Tivoli</h3>
-  <p class="muted">Ljubljana · peščena podlaga</p>
+  <span title>Teniško igrišče Tivoli</span>
+  <span location>Ljubljana · peščena podlaga</span>
   <span price>15 €/h</span>
 </app-facility-card>
 
@@ -173,19 +182,40 @@ V 2. tednu še ne uporabljamo `@if`, `@for` in `input()`. Kljub temu so skupne k
 | `AuthCard` | LoginPage, RegisterPage |
 | `StatCard` | MyBookingsPage (×3), AdminPage (×4), AboutPage (×4) |
 | `SportTile` | HomePage (×5) |
+| `Badge` | AdminPage (×8), FacilityDetailPage (×5), znotraj `BookingItem` in `TimeSlot` |
+| `SectionHeader` | HomePage (×3), MyBookingsPage (×3), AdminPage (×3), FacilityDetailPage, AboutPage |
+
+Komponente so sestavljene tudi med seboj: `BookingItem` in `TimeSlot` za prikaz stanja uporabljata `Badge`.
 
 Stanje rezervacije v `BookingItem` določa razred: privzeto *aktivna*, `class="past"` *zaključena*, `class="cancelled"` *preklicana* (skrije gumb Prekliči in spremeni barvo oznake).
 
 ### Struktura map
 
 ```
-src/app/
-├── layout/   (header, footer)
-├── pages/    (home-page, facilities-page, facility-detail-page, login-page,
-│              register-page, my-bookings-page, admin-page, about-page, contact-page)
-└── shared/   (hero, facility-card, filter-bar, page-title, time-slot, booking-item,
-               auth-card, stat-card, sport-tile)
+src/
+├── styles.scss       globalni slogi: CSS spremenljivke, gumbi, mreže, obrazci, zavihki
+├── styles/
+│   └── _mixins.scss  SCSS mixini: bp() (točke preloma), surface-card, input-base, pill
+└── app/
+    ├── layout/   (header, footer)
+    ├── pages/    (home-page, facilities-page, facility-detail-page, login-page,
+    │              register-page, my-bookings-page, admin-page, about-page, contact-page)
+    └── shared/   (hero, facility-card, filter-bar, page-title, time-slot, booking-item,
+                   auth-card, stat-card, sport-tile, badge, section-header)
 ```
+
+### Skupni slogi (SCSS)
+
+Mixini v `src/styles/_mixins.scss` so na voljo vsem komponentam z `@use 'mixins' as *;` (pot je dodana v `angular.json` → `stylePreprocessorOptions.includePaths`).
+
+| Mixin | Namen |
+|---|---|
+| `bp(sm \| md \| lg)` | enotne točke preloma (600 / 800 / 960 px) namesto ročnih `@media` |
+| `surface-card` | temna kartica (ozadje, rob, zaobljenost, senca) |
+| `input-base` | videz vnosnih polj (globalni `.form-field` in `.input`) |
+| `pill` | oblika kapsule za oznake |
+
+Globalni razredi v `styles.scss`: `.container`, `.section`, `.grid`, `.stats` (`.stats-3`), `.stack`, `.tabs`/`.tab`, `.panel`, `.btn` (`-primary`, `-outline`, `-small`, `-block`), `.form`, `.form-row`, `.form-field`, `.input`, `.checkbox`.
 
 ## Uporabljene tehnologije
 
@@ -273,7 +303,7 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 ### 4. teden
 
 - **Načrtovano:** pregled strukture komponent, odprava podvajanja HTML in SCSS, dodatne skupne komponente, izboljšanje vizualne hierarhije, odzivnosti in uporabniške izkušnje.
-- **Izdelano (do zdaj):**
+- **Izdelano:**
   - prenova videza v **temno temo** z modro primarno barvo, zgledovano po sodobnih rezervacijskih sistemih (npr. termino.eu): temne ploskve, gumbi v obliki kapsule, veliki tanki naslovi (pisava Rubik, debelina 300), mehke sence in zaobljeni robovi;
   - vse barve so zdaj v CSS spremenljivkah v `styles.scss` (`--color-surface`, `--color-primary-text`, `--color-success-light` ...); neposredno zapisane svetle barve v komponentah so zamenjane s spremenljivkami;
   - prvi SCSS prijemi: gnezdenje pravil, mixin `surface-card` za temne kartice, mixin `floating-card` v heroju;
@@ -281,7 +311,15 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
   - domača stran: pas »Zakaj TerminHub?« s tremi prednostmi, razdelek »Za koga je TerminHub?«, širok pas s pozivom k registraciji;
   - preverjen prikaz vseh strani pri 1280 px in 500 px.
 - **Težave:** star razvojni strežnik (`ng serve`) je po prehodu na SCSS še vedno iskal `styles.css` in pokvaril predpomnilnik prevajanja (`.angular/cache`) – rešeno z ustavitvijo procesa in brisanjem predpomnilnika; vnosna polja z lastnimi slogi (datum, iskanje, razvrščanje) so ostala bela – dodano temno ozadje in `color-scheme: dark`.
-- **Sledi:** odprava preostalega podvajanja (slogi zavihkov in tabel na več straneh), morebitne nove skupne komponente.
+  - **odprava podvajanja:**
+    - nov SCSS partial `src/styles/_mixins.scss` z mixini `bp()`, `surface-card`, `input-base`, `pill`; 18 ročnih `@media` poizvedb s sedmimi različnimi mejami (500–960 px) zamenjanih s tremi enotnimi točkami preloma (`sm`, `md`, `lg`);
+    - slogi zavihkov, seznamov (`.stack`) in vrstic s številkami (`.stats`) premaknjeni iz strani v globalne sloge;
+    - vsa vnosna polja (filtri, datum, iskanje, razvrščanje) uporabljajo skupni `.form-field` oziroma `.input` namesto lastnih slogov;
+    - `FacilityCard` in `BookingItem` imata reže `[title]`, `[location]`, `[details]` in sama oblikujeta naslov in opis – odstranjena ponovljena pravila `app-facility-card h3/p` na treh in `app-booking-item h3/p` na dveh straneh;
+  - **dve novi skupni komponenti:** `Badge` (oznake stanja v tabelah, rezervacijah, terminih in pri opremi igrišča) in `SectionHeader` (naslovi razdelkov s povezavo ali iskanjem); `BookingItem` in `TimeSlot` zdaj uporabljata `Badge` – primer sestavljanja komponent med seboj;
+  - preverjen prikaz vseh strani po preurejanju (1280 px in 500 px).
+- **Težave (dopolnjeno):** komponenta ne more oblikovati vsebine, ki jo vanjo vstavi nadrejena komponenta (enkapsulacija slogov) – zato imata kartici zdaj lastne reže za naslov in opis in ju oblikujeta sami; povezava v `SectionHeader` je zato oblikovana v slogu domače strani.
+- **Sledi:** 5. teden: Angular Material (vsaj 4 vrste komponent) in Font Awesome (vsaj 5 ikon; emoji ikone športov in prednosti bodo zamenjane s `<fa-icon>`).
 
 ### 5. teden
 
