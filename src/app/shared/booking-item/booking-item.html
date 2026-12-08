@@ -1,0 +1,16 @@
+<!--
+  Ena rezervacija. Nadrejena komponenta vstavi:
+  [date] – dan in mesec, privzeta vsebina – igrišče in čas.
+-->
+<article class="booking">
+  <div class="date-box">
+    <ng-content select="[date]" />
+  </div>
+
+  <div class="info">
+    <ng-content />
+  </div>
+
+  <span class="badge">Aktivna</span>
+  <button class="btn btn-outline btn-small cancel" type="button">Prekliči</button>
+</article>

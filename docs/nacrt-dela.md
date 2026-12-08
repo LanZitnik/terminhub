@@ -22,12 +22,12 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Generiranje komponent | Ustvariti vseh 17 komponent z `ng generate component` v mapah layout/pages/shared | 15. 12. 2026 | Načrtovano |
-| Routing | Poti za 9 prikazov v `app.routes.ts` | 16. 12. 2026 | Načrtovano |
-| Header in Footer | Glava z logotipom in navigacijo, noga s povezavami | 17. 12. 2026 | Načrtovano |
-| Osnovna postavitev | Header + router-outlet + Footer v `App` | 17. 12. 2026 | Načrtovano |
-| Statične vsebine strani | Osnovni prikazi strani, vključitev podkomponent s selektorji (brez @if/@for) | 19. 12. 2026 | Načrtovano |
-| Posodobitev README | Dnevnik 2. tedna | 20. 12. 2026 | Načrtovano |
+| Generiranje komponent | Ustvariti vseh 17 komponent z `ng generate component` v mapah layout/pages/shared | 15. 12. 2026 | Zaključeno |
+| Routing | Poti za 9 prikazov v `app.routes.ts` | 16. 12. 2026 | Zaključeno |
+| Header in Footer | Glava z logotipom in navigacijo, noga s povezavami | 17. 12. 2026 | Zaključeno |
+| Osnovna postavitev | Header + router-outlet + Footer v `App` | 17. 12. 2026 | Zaključeno |
+| Statične vsebine strani | Osnovni prikazi strani, vključitev podkomponent s selektorji (brez @if/@for) | 19. 12. 2026 | Zaključeno |
+| Posodobitev README | Dnevnik 2. tedna | 20. 12. 2026 | Zaključeno |
 
 ## 3. teden – Razširitev uporabniškega vmesnika (rok: 27. 12. 2026)
 

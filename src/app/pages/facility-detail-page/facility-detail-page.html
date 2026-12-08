@@ -1,0 +1,41 @@
+<app-page-title>
+  <h1>Teniško igrišče Tivoli</h1>
+  <p>Ljubljana · Tenis · 15 €/h</p>
+</app-page-title>
+
+<section class="section container">
+  <a routerLink="/igrisca" class="back">← Nazaj na seznam igrišč</a>
+
+  <div class="detail">
+    <div class="info panel">
+      <div class="image"></div>
+      <h2>O igrišču</h2>
+      <p>
+        Peščeno teniško igrišče v parku Tivoli z nočno razsvetljavo.
+        Na voljo so garderobe s tuši in brezplačno parkirišče ob objektu.
+      </p>
+      <ul class="facts">
+        <li><strong>Naslov:</strong> Celovška cesta 25, Ljubljana</li>
+        <li><strong>Podlaga:</strong> pesek</li>
+        <li><strong>Odprto:</strong> vsak dan 8:00 – 22:00</li>
+      </ul>
+    </div>
+
+    <div class="booking panel">
+      <h2>Izberi termin</h2>
+      <label class="date">
+        <span>Datum</span>
+        <input type="date" value="2026-12-15" />
+      </label>
+
+      <div class="slots">
+        <app-time-slot>08:00 – 09:00</app-time-slot>
+        <app-time-slot class="busy">09:00 – 10:00</app-time-slot>
+        <app-time-slot>10:00 – 11:00</app-time-slot>
+        <app-time-slot class="busy">11:00 – 12:00</app-time-slot>
+        <app-time-slot>12:00 – 13:00</app-time-slot>
+        <app-time-slot>13:00 – 14:00</app-time-slot>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+:host {
+  display: block;
+}
+
+.booking {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1.1rem;
+}
+
+.date-box {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.info {
+  flex: 1;
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.cancel {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.cancel:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 600px) {
+  .booking {
+    flex-wrap: wrap;
+  }
+
+  .info {
+    flex-basis: calc(100% - 80px);
+  }
+
+  .badge {
+    margin-left: 80px;
+  }
+}

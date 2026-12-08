@@ -133,6 +133,34 @@ App
 
 Skupaj: **17 lastnih komponent**, od tega **4 večkrat uporabljene**, **9 prikazov**.
 
+### Sestavljanje komponent (2. teden)
+
+V 2. tednu še ne uporabljamo `@if`, `@for` in `input()`. Kljub temu so skupne komponente večkrat uporabljene z različno vsebino, za kar skrbita dva preprosta prijema:
+
+- **Projekcija vsebine (`<ng-content>`):** komponenta določi okvir in videz, nadrejena stran pa vanjo vstavi besedilo. Z atributom `select` lahko vsebino razporedimo na več mest (npr. `[sport]`, `[price]`, `[date]`).
+- **Razred na gostiteljskem elementu (`:host(.razred)`):** nadrejena komponenta komponenti doda razred, ta pa glede nanj spremeni videz (npr. zaseden termin, barva kartice glede na šport).
+
+```html
+<!-- facilities-page.html -->
+<app-facility-card class="tenis">
+  <span sport>Tenis</span>
+  <h3>Teniško igrišče Tivoli</h3>
+  <p class="muted">Ljubljana · peščena podlaga</p>
+  <span price>15 €/h</span>
+</app-facility-card>
+
+<!-- facility-detail-page.html -->
+<app-time-slot>08:00 – 09:00</app-time-slot>
+<app-time-slot class="busy">09:00 – 10:00</app-time-slot>
+```
+
+| Skupna komponenta | Uporabljena v |
+|---|---|
+| `PageTitle` | FacilitiesPage, FacilityDetailPage, MyBookingsPage, AdminPage, AboutPage, ContactPage |
+| `FacilityCard` | HomePage (×3), FacilitiesPage (×6) |
+| `BookingItem` | MyBookingsPage (×3), AdminPage (×2) |
+| `TimeSlot` | FacilityDetailPage (×6) |
+
 ### Struktura map
 
 ```
@@ -205,7 +233,10 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 
 ### 2. teden
 
-*(izpolnite med delom)*
+- **Načrtovano:** generiranje komponent z Angular CLI, osnovna postavitev, glava, navigacija, noga, routing, osnovni prikazi strani, statična vsebina brez `@if`/`@for`.
+- **Izdelano:** z `ng generate component` ustvarjenih vseh 17 komponent v mapah `layout/`, `pages/` in `shared/`; postavitev `Header` + `<router-outlet>` + `Footer` v `App`; 9 poti v `app.routes.ts` (z naslovi zavihkov in preusmeritvijo neznanih poti na domačo stran); navigacija z `routerLink` in označevanjem aktivne strani (`routerLinkActive`); globalni slogi s CSS spremenljivkami (barvna shema, gumbi, mreža, vsebniki); osnovni prikazi vseh strani s statično vsebino; skupne komponente (`PageTitle`, `FacilityCard`, `TimeSlot`, `BookingItem`) vključene s selektorji in večkrat uporabljene z različno vsebino prek `<ng-content>`; osnovna odzivnost (mreža 3 → 2 → 1 stolpec, navigacija v drugi vrstici na ožjih zaslonih).
+- **Težave:** brez `input()` in `@for` ni bilo mogoče podati različnih podatkov komponentam – rešeno s projekcijo vsebine (`<ng-content select="...">`) in razredi na gostiteljskem elementu (`:host(.busy)`); skrajšana lastnost `padding` na razredu `.section` je prepisala stranski odmik `.container`, zato je vsebina na telefonu segala do roba – popravljeno z ločenima `padding-top`/`padding-bottom`.
+- **Sledi:** 3. teden: obrazca za prijavo in registracijo, kontaktni obrazec, dodelava prikazov, tipografija in preverjanje na različnih zaslonih.
 
 ### 3. teden
 

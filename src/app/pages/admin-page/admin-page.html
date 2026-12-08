@@ -1,0 +1,56 @@
+<app-page-title>
+  <h1>Nadzorna plošča</h1>
+  <p>Upravljanje igrišč, terminov, rezervacij in uporabnikov.</p>
+</app-page-title>
+
+<section class="section container">
+  <div class="stats">
+    <div class="stat panel"><span class="muted">Igrišča</span><strong>12</strong></div>
+    <div class="stat panel"><span class="muted">Rezervacije danes</span><strong>34</strong></div>
+    <div class="stat panel"><span class="muted">Uporabniki</span><strong>210</strong></div>
+  </div>
+
+  <div class="panel">
+    <div class="table-head">
+      <h2>Igrišča</h2>
+      <button class="btn btn-primary btn-small" type="button">+ Dodaj igrišče</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Naziv</th><th>Šport</th><th>Lokacija</th><th>Cena/h</th><th>Akcije</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Teniško igrišče Tivoli</td><td>Tenis</td><td>Ljubljana</td><td>15 €</td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+          </tr>
+          <tr>
+            <td>Športna dvorana Center</td><td>Košarka</td><td>Maribor</td><td>40 €</td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+          </tr>
+          <tr>
+            <td>Badminton center Koper</td><td>Badminton</td><td>Koper</td><td>12 €</td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="recent-title">Zadnje rezervacije</h2>
+  <div class="list">
+    <app-booking-item>
+      <span date>15.<br />dec</span>
+      <h3>Teniško igrišče Tivoli – Janez Novak</h3>
+      <p class="muted">10:00 – 11:00</p>
+    </app-booking-item>
+
+    <app-booking-item>
+      <span date>17.<br />dec</span>
+      <h3>Športna dvorana Center – Ana Kovač</h3>
+      <p class="muted">18:00 – 19:00</p>
+    </app-booking-item>
+  </div>
+</section>

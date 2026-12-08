@@ -1,0 +1,54 @@
+<app-hero />
+
+<section class="section container">
+  <div class="section-head">
+    <h2>Priljubljena igrišča</h2>
+    <a routerLink="/igrisca">Vsa igrišča →</a>
+  </div>
+
+  <div class="grid">
+    <app-facility-card class="tenis">
+      <span sport>Tenis</span>
+      <h3>Teniško igrišče Tivoli</h3>
+      <p class="muted">Ljubljana · peščena podlaga</p>
+      <span price>15 €/h</span>
+    </app-facility-card>
+
+    <app-facility-card class="kosarka">
+      <span sport>Košarka</span>
+      <h3>Športna dvorana Center</h3>
+      <p class="muted">Maribor · pokrita dvorana</p>
+      <span price>40 €/h</span>
+    </app-facility-card>
+
+    <app-facility-card>
+      <span sport>Nogomet</span>
+      <h3>Nogometno igrišče Bežigrad</h3>
+      <p class="muted">Ljubljana · umetna trava</p>
+      <span price>60 €/h</span>
+    </app-facility-card>
+  </div>
+</section>
+
+<section class="section steps-section">
+  <div class="container">
+    <h2>Kako deluje?</h2>
+    <div class="steps">
+      <div class="step panel">
+        <span class="step-nr">1</span>
+        <h3>Poišči igrišče</h3>
+        <p class="muted">Izberi šport, lokacijo in ceno, ki ti ustreza.</p>
+      </div>
+      <div class="step panel">
+        <span class="step-nr">2</span>
+        <h3>Izberi termin</h3>
+        <p class="muted">Takoj vidiš, kateri termini so še prosti.</p>
+      </div>
+      <div class="step panel">
+        <span class="step-nr">3</span>
+        <h3>Rezerviraj</h3>
+        <p class="muted">Rezervacija je potrjena v nekaj sekundah.</p>
+      </div>
+    </div>
+  </div>
+</section>

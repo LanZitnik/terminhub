@@ -1,0 +1,19 @@
+<!--
+  Kartica igrišča. Vsebino (šport, naziv, lokacijo, ceno) vstavi nadrejena komponenta:
+  [sport] – oznaka športa, privzeta vsebina – naziv in lokacija, [price] – cena.
+  Barvo slike določi razred na elementu, npr. <app-facility-card class="tenis">.
+-->
+<article class="card">
+  <div class="card-img">
+    <span class="sport"><ng-content select="[sport]" /></span>
+  </div>
+
+  <div class="card-body">
+    <ng-content />
+  </div>
+
+  <div class="card-footer">
+    <span class="price"><ng-content select="[price]" /></span>
+    <a routerLink="/igrisca/1" class="btn btn-outline btn-small">Podrobnosti</a>
+  </div>
+</article>

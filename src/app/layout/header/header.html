@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="container header-inner">
+    <a routerLink="/" class="logo">
+      <span class="logo-mark">T</span>
+      <span>Termin<strong>Hub</strong></span>
+    </a>
+
+    <nav class="nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Domov</a>
+      <a routerLink="/igrisca" routerLinkActive="active">Igrišča</a>
+      <a routerLink="/moje-rezervacije" routerLinkActive="active">Moje rezervacije</a>
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+      <a routerLink="/o-nas" routerLinkActive="active">O nas</a>
+      <a routerLink="/kontakt" routerLinkActive="active">Kontakt</a>
+    </nav>
+
+    <div class="actions">
+      <a routerLink="/prijava" class="btn btn-outline btn-small">Prijava</a>
+      <a routerLink="/registracija" class="btn btn-primary btn-small">Registracija</a>
+    </div>
+  </div>
+</header>

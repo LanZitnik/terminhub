@@ -1,0 +1,17 @@
+.auth {
+  max-width: 440px;
+  margin: 1rem auto;
+  text-align: center;
+}
+
+.placeholder {
+  border: 2px dashed var(--color-border);
+  border-radius: 8px;
+  padding: 2rem 1rem;
+  color: var(--color-muted);
+  margin: 1.25rem 0;
+}
+
+.switch {
+  margin-bottom: 0;
+}

@@ -1,0 +1,10 @@
+<!--
+  En termin. Uro vstavi nadrejena komponenta (ng-content).
+  Zaseden termin označimo z razredom: <app-time-slot class="busy">.
+-->
+<div class="slot">
+  <span class="time"><ng-content /></span>
+  <span class="status status-free">Prost</span>
+  <span class="status status-busy">Zaseden</span>
+  <button class="btn btn-primary btn-small" type="button">Rezerviraj</button>
+</div>
