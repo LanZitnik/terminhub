@@ -16,27 +16,28 @@
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
 /* Nadomestna "slika" – barvni preliv glede na šport */
 .card-img {
   height: 150px;
-  background: linear-gradient(135deg, #86efac, #16a34a);
+  background: linear-gradient(135deg, #1f6f46, #0f3d27);
   position: relative;
 }
 
-:host(.tenis) .card-img { background: linear-gradient(135deg, #fde68a, #f97316); }
-:host(.kosarka) .card-img { background: linear-gradient(135deg, #fdba74, #c2410c); }
-:host(.badminton) .card-img { background: linear-gradient(135deg, #a5b4fc, #4f46e5); }
-:host(.odbojka) .card-img { background: linear-gradient(135deg, #fef08a, #ca8a04); }
+:host(.tenis) .card-img { background: linear-gradient(135deg, #b3611d, #5c2c0c); }
+:host(.kosarka) .card-img { background: linear-gradient(135deg, #a8431f, #4a1a0b); }
+:host(.badminton) .card-img { background: linear-gradient(135deg, #4a4fc4, #22245e); }
+:host(.odbojka) .card-img { background: linear-gradient(135deg, #a8841a, #4d3c08); }
 
 .sport {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  color: #fff;
   font-size: 0.8rem;
   font-weight: 600;
   padding: 0.15rem 0.6rem;
@@ -56,7 +57,7 @@
 }
 
 .price {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.1rem;
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
 }

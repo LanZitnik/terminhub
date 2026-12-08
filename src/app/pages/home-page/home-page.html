@@ -1,5 +1,24 @@
 <app-hero />
 
+<!-- Zakaj TerminHub? – pas s tremi prednostmi -->
+<section class="why">
+  <div class="container why-inner">
+    <h2 class="why-title">Zakaj TerminHub?</h2>
+    <div class="why-item">
+      <span class="why-icon">📅</span>
+      <p>Vsi prosti termini<br />na enem mestu</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">📱</span>
+      <p>Rezerviraj kjerkoli,<br />tudi s telefona</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">⚡</span>
+      <p>Potrditev rezervacije<br />v nekaj sekundah</p>
+    </div>
+  </div>
+</section>
+
 <section class="section container">
   <h2>Izberi šport</h2>
   <div class="sports">
@@ -61,35 +80,40 @@
   </div>
 </section>
 
-<section class="section steps-section">
-  <div class="container">
-    <h2>Kako deluje?</h2>
-    <div class="steps">
-      <div class="step panel">
-        <span class="step-nr">1</span>
-        <h3>Poišči igrišče</h3>
-        <p class="muted">Izberi šport, lokacijo in ceno, ki ti ustreza.</p>
+<!-- Za koga je TerminHub? -->
+<section class="section container audience">
+  <h2>Za koga je TerminHub?</h2>
+  <div class="audience-grid">
+    <div class="panel">
+      <div class="audience-head">
+        <span class="audience-icon">🏃</span>
+        <h3>Rekreativci in ekipe</h3>
       </div>
-      <div class="step panel">
-        <span class="step-nr">2</span>
-        <h3>Izberi termin</h3>
-        <p class="muted">Takoj vidiš, kateri termini so še prosti.</p>
+      <p class="muted">
+        Igraš tenis s prijatelji, treniraš z ekipo ali iščeš dvorano za tekmo?
+        Poišči prosto igrišče v bližini in ga rezerviraj brez klicanja.
+      </p>
+      <a routerLink="/igrisca" class="more">Poišči igrišče →</a>
+    </div>
+    <div class="panel">
+      <div class="audience-head">
+        <span class="audience-icon">🏟️</span>
+        <h3>Upravljavci objektov</h3>
       </div>
-      <div class="step panel">
-        <span class="step-nr">3</span>
-        <h3>Rezerviraj</h3>
-        <p class="muted">Rezervacija je potrjena v nekaj sekundah.</p>
-      </div>
+      <p class="muted">
+        Upravljaš športno dvorano, teniški center ali zunanja igrišča?
+        Uredi termine in imej vse rezervacije pregledno na enem mestu.
+      </p>
+      <a routerLink="/kontakt" class="more">Več informacij →</a>
     </div>
   </div>
 </section>
 
-<section class="section container">
-  <div class="cta">
-    <div>
-      <h2>Upravljaš športni objekt?</h2>
-      <p>Dodaj svoja igrišča v TerminHub in imej vse rezervacije pregledno na enem mestu.</p>
-    </div>
-    <a routerLink="/kontakt" class="btn btn-primary">Kontaktiraj nas</a>
+<!-- Poziv k registraciji -->
+<section class="cta">
+  <div class="container">
+    <p class="cta-lead">Še ne uporabljaš TerminHuba?</p>
+    <p class="cta-strong">Preizkusi, kako preprosto je rezervirati igrišče.</p>
+    <a routerLink="/registracija" class="btn btn-primary">Ustvari brezplačen račun</a>
   </div>
 </section>

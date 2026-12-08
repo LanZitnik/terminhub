@@ -21,8 +21,11 @@
 .sort select {
   font: inherit;
   padding: 0.35rem 0.5rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  color-scheme: dark;
 }
 
 .pagination {
@@ -52,7 +55,7 @@
 }
 
 .page.disabled {
-  color: #d1d5db;
+  color: var(--color-border);
 }
 
 app-facility-card h3 {

@@ -1,5 +1,9 @@
+/* Naslov strani: temno ozadje z rahlim modrim sijem, tanek velik naslov */
 .page-title {
-  background: linear-gradient(135deg, #15803d, #16a34a);
-  color: #fff;
-  padding: 2rem 0;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(11, 120, 208, 0.22), transparent 60%),
+    var(--color-bg-alt);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 3rem 0 2.5rem;
+  color: var(--color-muted);
 }

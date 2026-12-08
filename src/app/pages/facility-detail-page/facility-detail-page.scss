@@ -15,7 +15,7 @@
 .image {
   height: 220px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #fde68a, #f97316);
+  background: linear-gradient(135deg, #b3611d, #5c2c0c);
   margin-bottom: 1rem;
 }
 
@@ -48,7 +48,7 @@
   padding: 0.2rem 0.75rem;
   border-radius: 999px;
   background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
   font-size: var(--fs-sm);
   font-weight: 600;
 }
@@ -80,7 +80,7 @@
 }
 
 .dot.busy {
-  background: #d1d5db;
+  background: var(--color-border);
 }
 
 .similar {
@@ -110,6 +110,9 @@ app-facility-card p {
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--color-border);
   border-radius: 8px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  color-scheme: dark;
 }
 
 .slots {

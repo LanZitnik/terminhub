@@ -28,7 +28,7 @@
   border-radius: 10px;
   background: var(--color-primary);
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.3rem;
   margin-bottom: var(--space-3);
 }
@@ -40,7 +40,9 @@
 }
 
 .auth-side {
-  background: linear-gradient(160deg, #15803d, #22c55e);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(11, 120, 208, 0.45), transparent 60%),
+    linear-gradient(160deg, #22303f, #1a1f26);
   color: #fff;
   padding: var(--space-5);
   display: flex;
@@ -62,7 +64,7 @@
 }
 
 .auth-side li span {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {

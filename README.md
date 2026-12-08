@@ -192,6 +192,7 @@ src/app/
 | Področje | Tehnologija |
 |---|---|
 | Čelni del | Angular 20, TypeScript, HTML, SCSS |
+| Pisava | Rubik (Google Fonts) |
 | UI komponente (5. teden) | Angular Material (toolbar, button, card, form field/input, select, datepicker, tabs, table) |
 | Ikone (5. teden) | Font Awesome prek `@fortawesome/angular-fontawesome` (uvoz v TypeScriptu, prikaz z `<fa-icon>`) |
 | Orodja | Git/GitHub, Visual Studio Code, Figma ali papir (osnutki), Markdown (načrt dela) |
@@ -271,7 +272,16 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 
 ### 4. teden
 
-*(izpolnite med delom)*
+- **Načrtovano:** pregled strukture komponent, odprava podvajanja HTML in SCSS, dodatne skupne komponente, izboljšanje vizualne hierarhije, odzivnosti in uporabniške izkušnje.
+- **Izdelano (do zdaj):**
+  - prenova videza v **temno temo** z modro primarno barvo, zgledovano po sodobnih rezervacijskih sistemih (npr. termino.eu): temne ploskve, gumbi v obliki kapsule, veliki tanki naslovi (pisava Rubik, debelina 300), mehke sence in zaobljeni robovi;
+  - vse barve so zdaj v CSS spremenljivkah v `styles.scss` (`--color-surface`, `--color-primary-text`, `--color-success-light` ...); neposredno zapisane svetle barve v komponentah so zamenjane s spremenljivkami;
+  - prvi SCSS prijemi: gnezdenje pravil, mixin `surface-card` za temne kartice, mixin `floating-card` v heroju;
+  - nov hero: besedilo na sredini, pod njim lok z maketo tedenskega urnika in lebdečimi karticami terminov (samo HTML/SCSS, brez slik);
+  - domača stran: pas »Zakaj TerminHub?« s tremi prednostmi, razdelek »Za koga je TerminHub?«, širok pas s pozivom k registraciji;
+  - preverjen prikaz vseh strani pri 1280 px in 500 px.
+- **Težave:** star razvojni strežnik (`ng serve`) je po prehodu na SCSS še vedno iskal `styles.css` in pokvaril predpomnilnik prevajanja (`.angular/cache`) – rešeno z ustavitvijo procesa in brisanjem predpomnilnika; vnosna polja z lastnimi slogi (datum, iskanje, razvrščanje) so ostala bela – dodano temno ozadje in `color-scheme: dark`.
+- **Sledi:** odprava preostalega podvajanja (slogi zavihkov in tabel na več straneh), morebitne nove skupne komponente.
 
 ### 5. teden
 

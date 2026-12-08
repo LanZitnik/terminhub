@@ -25,7 +25,7 @@
 }
 
 .tab.active {
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
   border-bottom-color: var(--color-primary);
 }
 
@@ -45,9 +45,12 @@
 .search {
   font: inherit;
   padding: 0.4rem 0.75rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   min-width: 220px;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  color-scheme: dark;
 }
 
 .table-wrap {
@@ -68,7 +71,7 @@ td {
 }
 
 tbody tr:hover {
-  background: #f9fafb;
+  background: var(--color-surface-2);
 }
 
 th {
@@ -88,22 +91,22 @@ th {
 
 .status.on {
   background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
 }
 
 .status.off {
-  background: #f3f4f6;
+  background: var(--color-surface-2);
   color: var(--color-muted);
 }
 
 .role {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: rgba(129, 140, 248, 0.18);
+  color: #a5b4fc;
 }
 
 .role.admin {
-  background: #ffedd5;
-  color: #c2410c;
+  background: var(--color-accent-light);
+  color: var(--color-accent);
 }
 
 .danger {

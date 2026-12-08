@@ -33,10 +33,10 @@
   margin-bottom: var(--space-2);
 }
 
-:host(.tenis) .icon { background: #ffedd5; }
-:host(.kosarka) .icon { background: #fed7aa; }
-:host(.badminton) .icon { background: #e0e7ff; }
-:host(.odbojka) .icon { background: #fef9c3; }
+:host(.tenis) .icon { background: rgba(249, 115, 22, 0.16); }
+:host(.kosarka) .icon { background: rgba(234, 88, 12, 0.2); }
+:host(.badminton) .icon { background: rgba(129, 140, 248, 0.18); }
+:host(.odbojka) .icon { background: rgba(234, 179, 8, 0.16); }
 
 .name {
   font-weight: 600;

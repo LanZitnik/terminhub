@@ -20,8 +20,8 @@
   height: 64px;
   border-radius: 8px;
   background: var(--color-primary-light);
-  color: var(--color-primary-dark);
-  font-weight: 700;
+  color: var(--color-primary-text);
+  font-weight: 600;
   text-align: center;
   line-height: 1.1;
 }
@@ -39,17 +39,17 @@
 
 .badge-active {
   background: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
 }
 
 .badge-past {
-  background: #e5e7eb;
-  color: #374151;
+  background: var(--color-surface-2);
+  color: var(--color-text);
 }
 
 .badge-cancelled {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: var(--color-danger-light);
+  color: var(--color-danger);
 }
 
 /* privzeto: aktivna rezervacija */
@@ -60,7 +60,7 @@
 
 /* zaključena rezervacija */
 :host(.past) .date-box {
-  background: #f3f4f6;
+  background: var(--color-surface-2);
   color: var(--color-muted);
 }
 
@@ -82,8 +82,8 @@
 }
 
 :host(.cancelled) .date-box {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--color-danger-light);
+  color: var(--color-danger);
 }
 
 .cancel {
@@ -92,7 +92,7 @@
 }
 
 .cancel:hover {
-  background: #fef2f2;
+  background: var(--color-danger-light);
 }
 
 @media (max-width: 600px) {

@@ -1,13 +1,58 @@
 <section class="hero">
-  <div class="container hero-inner">
-    <h1>Rezerviraj igrišče v nekaj klikih</h1>
+  <div class="container hero-text">
+    <h1>Rezerviraj igrišče<br />v nekaj klikih</h1>
     <p>
-      Nogomet, košarka, tenis, badminton in odbojka – vsi prosti termini športnih igrišč na enem mestu.
-      Brez klicanja in brez dvojnih rezervacij.
+      Pozabi na klicanje in dvojne rezervacije. Nogomet, košarka, tenis, badminton in odbojka –
+      vsi prosti termini športnih igrišč na enem mestu.
     </p>
     <div class="hero-actions">
       <a routerLink="/igrisca" class="btn btn-primary">Poišči igrišče</a>
-      <a routerLink="/registracija" class="btn btn-light">Ustvari račun</a>
+      <a routerLink="/registracija" class="btn btn-outline">Ustvari račun</a>
+    </div>
+  </div>
+
+  <!-- Dekorativni prikaz: lok, maketa urnika in lebdeče kartice terminov (samo HTML/SCSS) -->
+  <div class="container visual" aria-hidden="true">
+    <div class="arc"></div>
+
+    <div class="board">
+      <div class="board-bar">
+        <span class="search">Išči igrišče ...</span>
+        <span class="range">15. – 19. 12. 2026</span>
+      </div>
+      <div class="board-head">
+        <span>Pon</span><span>Tor</span><span>Sre</span><span>Čet</span><span>Pet</span>
+      </div>
+      <div class="board-grid">
+        <div class="col">
+          <i class="ev blue"></i><i class="ev empty"></i><i class="ev yellow"></i><i class="ev pink"></i>
+        </div>
+        <div class="col">
+          <i class="ev pink"></i><i class="ev blue"></i><i class="ev empty"></i><i class="ev blue"></i>
+        </div>
+        <div class="col">
+          <i class="ev empty"></i><i class="ev yellow"></i><i class="ev blue"></i><i class="ev empty"></i>
+        </div>
+        <div class="col">
+          <i class="ev blue"></i><i class="ev pink"></i><i class="ev yellow"></i><i class="ev blue"></i>
+        </div>
+        <div class="col">
+          <i class="ev yellow"></i><i class="ev empty"></i><i class="ev pink"></i><i class="ev blue"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="float f1">
+      <div><strong>Tenis · Tivoli</strong><span>10:00 – 11:00</span></div>
+      <i class="dot green"></i>
+    </div>
+    <div class="float f2">
+      <div><strong>Košarka · Center</strong><span>18:00 – 19:00</span></div>
+      <i class="dot orange"></i>
+    </div>
+    <div class="float f3">
+      <div><strong>Badminton · Koper</strong><span>09:00 – 10:00</span><small>Rezervacija potrjena ✓</small></div>
+      <i class="dot violet"></i>
     </div>
   </div>
 </section>
