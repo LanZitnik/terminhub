@@ -1,0 +1,238 @@
+# TerminHub
+
+Spletna aplikacija za rezervacijo športnih igrišč in terminov. Uporabniki poiščejo igrišče (nogomet, košarka, tenis, badminton, odbojka), pogledajo proste termine in jih rezervirajo. Upravljavci objektov urejajo igrišča in termine ter spremljajo rezervacije.
+
+> V tej fazi projekta je izdelan samo **čelni del (Angular 20)**. Zaledni del (Node.js), podatkovna baza, prava prijava in avtorizacija so načrtovani, še ne implementirani.
+
+## Problem, ki ga aplikacija rešuje
+
+Rezervacije igrišč se pogosto dogajajo po telefonu ali e-pošti. Pregleda nad prostimi termini ni, prihaja do dvojnih rezervacij in težav pri usklajevanju. TerminHub vse to združi na enem mestu: prosti termini so vidni vsem, rezervacija je izvedena v nekaj klikih, upravljavec pa ima pregled nad vsemi rezervacijami.
+
+## Ciljna skupina
+
+- rekreativci in skupine prijateljev,
+- športna društva in ekipe,
+- šole,
+- upravljavci športnih objektov.
+
+## Načrtovane funkcionalnosti
+
+**Avtentikacija:** registracija, prijava, odjava.
+
+**Vsebinske funkcionalnosti:**
+
+1. Pregled in filtriranje igrišč (po športu, lokaciji, ceni)
+2. Rezervacija termina (izbira igrišča, datuma in ure)
+3. Moje rezervacije (pregled in preklic)
+4. Administracija igrišč in terminov (dodajanje, urejanje, brisanje)
+5. Pregled vseh rezervacij in uporabnikov (administrator)
+
+**Informacijske strani:** O nas, Kontakt.
+
+## Uporabniške vloge in pravice
+
+| Vloga | Pravice |
+|---|---|
+| Gost | Ogled igrišč in prostih terminov, informacijske strani, registracija, prijava |
+| Uporabnik | Vse kot gost + rezervacija termina, pregled in preklic lastnih rezervacij, urejanje profila, odjava |
+| Administrator | Vse kot uporabnik + upravljanje igrišč, terminov, uporabnikov in vseh rezervacij |
+
+## Podatkovni model (načrt)
+
+| Entiteta | Atributi |
+|---|---|
+| **User** (uporabnik) | id, ime, priimek, e-pošta, geslo (hash), vloga (`user` / `admin`), datum registracije |
+| **Sport** (šport) | id, naziv |
+| **Facility** (igrišče) | id, naziv, opis, lokacija, cena na uro, slika, sportId |
+| **TimeSlot** (termin) | id, facilityId, datum, začetek, konec, prost (da/ne) |
+| **Booking** (rezervacija) | id, userId, timeSlotId, status (aktivna/preklicana), čas nastanka |
+
+**Povezave:**
+
+- Sport 1 : N Facility
+- Facility 1 : N TimeSlot
+- User 1 : N Booking
+- TimeSlot 1 : N Booking (največ ena rezervacija je lahko *aktivna*; preklicane ostanejo v zgodovini)
+
+```
+User 1 ──── N Booking N ──── 1 TimeSlot N ──── 1 Facility N ──── 1 Sport
+```
+
+## Zasloni (prikazi) in poti
+
+| Pot | Prikaz |
+|---|---|
+| `/` | Domača stran |
+| `/igrisca` | Seznam igrišč s filtri |
+| `/igrisca/:id` | Podrobnosti igrišča in izbira termina |
+| `/prijava` | Obrazec za prijavo |
+| `/registracija` | Obrazec za registracijo |
+| `/moje-rezervacije` | Rezervacije uporabnika |
+| `/admin` | Nadzorna plošča administratorja |
+| `/o-nas` | Informacije o aplikaciji |
+| `/kontakt` | Kontaktni podatki |
+
+Osnutki 6 glavnih zaslonov (namizna in mobilna različica, z označenimi mejami komponent): [docs/TerminHub_osnutki_zaslonov.pdf](docs/TerminHub_osnutki_zaslonov.pdf)
+
+## Angular komponente
+
+Projekt uporablja Angular 20, zato Angular CLI ustvari komponente po novem slogovnem vodiču: brez pripone `Component` (npr. razred `Header` v datoteki `header.ts`, selektor `app-header`). Vse komponente so samostojne (standalone).
+
+### Hierarhija
+
+```
+App
+├── Header
+├── <router-outlet>
+│   ├── HomePage
+│   │   ├── Hero
+│   │   └── FacilityCard (×3)
+│   ├── FacilitiesPage
+│   │   ├── PageTitle
+│   │   ├── FilterBar
+│   │   └── FacilityCard (×več)
+│   ├── FacilityDetailPage
+│   │   ├── PageTitle
+│   │   └── TimeSlot (×več)
+│   ├── LoginPage
+│   ├── RegisterPage
+│   ├── MyBookingsPage
+│   │   ├── PageTitle
+│   │   └── BookingItem (×več)
+│   ├── AdminPage
+│   │   ├── PageTitle
+│   │   └── BookingItem (×več)
+│   ├── AboutPage
+│   │   └── PageTitle
+│   └── ContactPage
+│       └── PageTitle
+└── Footer
+```
+
+### Seznam in opis
+
+| Komponenta | Selektor | Opis |
+|---|---|---|
+| `Header` | `app-header` | Logotip, navigacija, gumba Prijava in Registracija |
+| `Footer` | `app-footer` | Povezave, kontakt, avtorske pravice |
+| `HomePage` | `app-home-page` | Domača stran: hero in kartice priljubljenih igrišč |
+| `Hero` | `app-hero` | Uvodni razdelek z naslovom in gumbom |
+| `FacilityCard` | `app-facility-card` | Kartica igrišča: slika, naziv, lokacija, cena (**večkrat uporabljena**) |
+| `FacilitiesPage` | `app-facilities-page` | Seznam igrišč s filtri |
+| `FilterBar` | `app-filter-bar` | Filtri po športu, lokaciji, ceni |
+| `PageTitle` | `app-page-title` | Naslov strani z opisom (**večkrat uporabljena**) |
+| `FacilityDetailPage` | `app-facility-detail-page` | Podrobnosti igrišča, izbira datuma in termina |
+| `TimeSlot` | `app-time-slot` | En termin: ura, prost/zaseden, gumb Rezerviraj (**večkrat uporabljena**) |
+| `LoginPage` | `app-login-page` | Obrazec za prijavo |
+| `RegisterPage` | `app-register-page` | Obrazec za registracijo |
+| `MyBookingsPage` | `app-my-bookings-page` | Rezervacije prijavljenega uporabnika |
+| `BookingItem` | `app-booking-item` | Ena rezervacija z gumbom Prekliči (**večkrat uporabljena**) |
+| `AdminPage` | `app-admin-page` | Tabela igrišč, rezervacije, urejanje |
+| `AboutPage` | `app-about-page` | Informacije o aplikaciji |
+| `ContactPage` | `app-contact-page` | Kontaktni podatki in obrazec |
+
+Skupaj: **17 lastnih komponent**, od tega **4 večkrat uporabljene**, **9 prikazov**.
+
+### Struktura map
+
+```
+src/app/
+├── layout/   (header, footer)
+├── pages/    (home-page, facilities-page, facility-detail-page, login-page,
+│              register-page, my-bookings-page, admin-page, about-page, contact-page)
+└── shared/   (hero, facility-card, filter-bar, page-title, time-slot, booking-item)
+```
+
+## Uporabljene tehnologije
+
+| Področje | Tehnologija |
+|---|---|
+| Čelni del | Angular 20, TypeScript, HTML, CSS |
+| UI komponente (5. teden) | Angular Material (toolbar, button, card, form field/input, select, datepicker, tabs, table) |
+| Ikone (5. teden) | Font Awesome prek `@fortawesome/angular-fontawesome` (uvoz v TypeScriptu, prikaz z `<fa-icon>`) |
+| Orodja | Git/GitHub, Visual Studio Code, Figma ali papir (osnutki), Markdown (načrt dela) |
+| Predvideno za kasneje | Node.js (Express), podatkovna baza (PostgreSQL ali MongoDB), JWT avtentikacija |
+
+## Navodila za namestitev in zagon
+
+**Zahteve:**
+
+- Node.js 20.19+, 22.12+ ali 24 (LTS) in npm
+- Angular CLI 20: `npm install -g @angular/cli@20`
+
+**Namestitev in zagon:**
+
+```bash
+git clone https://github.com/LanZitnik/terminhub.git
+cd terminhub
+npm install
+ng serve
+```
+
+Aplikacija je dostopna na <http://localhost:4200>.
+
+**Prevajanje za produkcijo:**
+
+```bash
+ng build
+```
+
+Rezultat se shrani v mapo `dist/terminhub`.
+
+## Organizacija dela
+
+Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene po tednih. Vsaka naloga ima naslov, kratek opis, rok in stanje (**Načrtovano → V delu → Zaključeno**). Stanje nalog posodobim vsaj enkrat tedensko, spremembe pa so vidne v zgodovini Git repozitorija.
+
+### Tedenski načrt
+
+| Teden | Vsebina | Rezultat |
+|---|---|---|
+| 1 | Načrtovanje, dokumentacija, osnutki, seznam komponent, načrt dela, začetni projekt | Dokumentiran načrt in začetni projekt |
+| 2 | Komponente z Angular CLI, postavitev, routing, statična vsebina | Povezana osnovna struktura |
+| 3 | Obrazci, statični prikazi, barvna shema, tipografija, odzivnost | Zasloni z enotnim videzom |
+| 4 | Odprava podvajanja, skupne komponente, izboljšana odzivnost | Dodelan osnutek čelnega dela |
+| 5 | Angular Material (vsaj 4 vrste), Font Awesome (vsaj 5 ikon) | Poenoten uporabniški vmesnik |
+| 6 | Preverjanje, popravki, README, predstavitev, oddaja | Končna oddaja |
+
+## Tedenski dnevnik
+
+### 1. teden
+
+- **Načrtovano:** izbira ideje, dokumentacija, podatkovni model, osnutki zaslonov, seznam komponent, načrt dela, Angular projekt.
+- **Izdelano:** izbrana ideja (TerminHub); napisan opis, funkcionalnosti, vloge in podatkovni model; izdelani osnutki 6 zaslonov (namizna in mobilna različica, PDF); pripravljen seznam in hierarhija 17 komponent; pripravljen načrt dela z nalogami za vseh 6 tednov; ustvarjen Angular 20 projekt (`ng new`, CSS, routing, brez SSR) in Git repozitorij na GitHubu.
+- **Težave:** namestitev orodij (Node.js, Git, Angular CLI); Angular CLI je bilo treba namestiti v različici 20 (`@angular/cli@20`); pred prvim commitom je bilo treba nastaviti Git ime in e-pošto.
+- **Sledi:** 2. teden: generiranje komponent, osnovna postavitev in routing.
+
+### 2. teden
+
+*(izpolnite med delom)*
+
+### 3. teden
+
+*(izpolnite med delom)*
+
+### 4. teden
+
+*(izpolnite med delom)*
+
+### 5. teden
+
+*(izpolnite med delom)*
+
+### 6. teden
+
+*(izpolnite med delom)*
+
+## Neimplementirane funkcionalnosti in nadaljnji razvoj
+
+Spodnje funkcionalnosti so načrtovane, vendar v tej vaji niso izdelane:
+
+- Node.js/Express strežnik in REST API
+- Podatkovna baza in trajno shranjevanje podatkov
+- Prava registracija, prijava in odjava (JWT)
+- Avtorizacija po vlogah (route guards)
+- Urejanje uporabniškega profila
+- Preprečevanje dvojnih rezervacij
+- E-poštna obvestila o rezervacijah
+- Spletno plačevanje
+- Dinamičen prikaz podatkov (`@for`, `@if`, `input()`) in povezava s strežnikom prek storitev (services)
