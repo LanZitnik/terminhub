@@ -5,6 +5,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-facility-card',
   imports: [RouterLink],
   templateUrl: './facility-card.html',
-  styleUrl: './facility-card.css',
+  styleUrl: './facility-card.scss',
 })
 export class FacilityCard {}

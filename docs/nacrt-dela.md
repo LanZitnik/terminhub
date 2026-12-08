@@ -33,20 +33,22 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Obrazec za prijavo | Vizualni obrazec na `/prijava` | 22. 12. 2026 | Načrtovano |
-| Obrazec za registracijo | Vizualni obrazec na `/registracija` | 22. 12. 2026 | Načrtovano |
-| Seznam in kartice igrišč | Statične kartice, filtri | 23. 12. 2026 | Načrtovano |
-| Podrobnosti igrišča | Opis, izbira datuma, seznam terminov | 24. 12. 2026 | Načrtovano |
-| Moje rezervacije in admin | Statični seznami rezervacij, tabela igrišč | 26. 12. 2026 | Načrtovano |
-| Barvna shema in tipografija | Globalni slogi, CSS spremenljivke, razmiki | 26. 12. 2026 | Načrtovano |
-| Odzivnost | Preverjanje na mobilnem zaslonu, media queries | 27. 12. 2026 | Načrtovano |
-| Posodobitev README | Dnevnik 3. tedna | 27. 12. 2026 | Načrtovano |
+| Obrazec za prijavo | Vizualni obrazec na `/prijava` | 22. 12. 2026 | Zaključeno |
+| Obrazec za registracijo | Vizualni obrazec na `/registracija` | 22. 12. 2026 | Zaključeno |
+| Seznam in kartice igrišč | Statične kartice, filtri | 23. 12. 2026 | Zaključeno |
+| Podrobnosti igrišča | Opis, izbira datuma, seznam terminov | 24. 12. 2026 | Zaključeno |
+| Moje rezervacije in admin | Statični seznami rezervacij, tabela igrišč | 26. 12. 2026 | Zaključeno |
+| Barvna shema in tipografija | Globalni slogi, CSS spremenljivke, razmiki | 26. 12. 2026 | Zaključeno |
+| Odzivnost | Preverjanje na mobilnem zaslonu, media queries | 27. 12. 2026 | Zaključeno |
+| Skupne komponente | AuthCard, StatCard, SportTile; stanja BookingItem | 26. 12. 2026 | Zaključeno |
+| Prehod na SCSS | Vse slogovne datoteke iz CSS v SCSS, privzeti slog v `angular.json` | 27. 12. 2026 | Zaključeno |
+| Posodobitev README | Dnevnik 3. tedna | 27. 12. 2026 | Zaključeno |
 
 ## 4. teden – Dodelava komponent (rok: 3. 1. 2027)
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Pregled podvajanja | Poiskati ponavljajočo se HTML/CSS kodo | 29. 12. 2026 | Načrtovano |
+| Pregled podvajanja | Poiskati ponavljajočo se HTML/SCSS kodo | 29. 12. 2026 | Načrtovano |
 | Skupne komponente | Izločiti ponavljajoče se dele v komponente v `shared/` | 31. 12. 2026 | Načrtovano |
 | Vizualna hierarhija in UX | Izboljšati poudarke, gumbe, razmike | 2. 1. 2027 | Načrtovano |
 | Primerjava z načrtom | Preveriti, ali so izdelani vsi načrtovani prikazi | 3. 1. 2027 | Načrtovano |

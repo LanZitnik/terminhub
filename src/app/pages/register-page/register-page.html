@@ -1,10 +1,49 @@
-<section class="section container">
-  <div class="auth panel">
+<app-auth-card>
+  <div title>
     <h1>Registracija</h1>
     <p class="muted">Ustvari brezplačen račun in rezerviraj svoj prvi termin.</p>
-
-    <div class="placeholder">Obrazec za registracijo (ime, priimek, e-pošta, geslo) – izdelan bo v 3. tednu.</div>
-
-    <p class="switch">Že imaš račun? <a routerLink="/prijava">Prijavi se</a></p>
   </div>
-</section>
+
+  <!-- Obrazec je v tej fazi samo vizualni; prava registracija je načrtovana za kasneje. -->
+  <form class="form" novalidate>
+    <div class="form-row">
+      <label class="form-field">
+        Ime
+        <input type="text" placeholder="Janez" autocomplete="given-name" />
+      </label>
+      <label class="form-field">
+        Priimek
+        <input type="text" placeholder="Novak" autocomplete="family-name" />
+      </label>
+    </div>
+
+    <label class="form-field">
+      E-pošta
+      <input type="email" placeholder="ime@primer.si" autocomplete="email" />
+    </label>
+
+    <label class="form-field">
+      <span>Telefon <span class="form-hint">(neobvezno)</span></span>
+      <input type="tel" placeholder="041 123 456" autocomplete="tel" />
+    </label>
+
+    <div class="form-row">
+      <label class="form-field">
+        Geslo
+        <input type="password" placeholder="Vsaj 8 znakov" autocomplete="new-password" />
+      </label>
+      <label class="form-field">
+        Ponovi geslo
+        <input type="password" placeholder="Ponovi geslo" autocomplete="new-password" />
+      </label>
+    </div>
+
+    <label class="checkbox">
+      <input type="checkbox" /> Strinjam se s pogoji uporabe in varstvom osebnih podatkov
+    </label>
+
+    <button class="btn btn-primary btn-block" type="button">Ustvari račun</button>
+  </form>
+
+  <p footer>Že imaš račun? <a routerLink="/prijava">Prijavi se</a></p>
+</app-auth-card>

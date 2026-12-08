@@ -7,6 +7,6 @@ import { FacilityCard } from '../../shared/facility-card/facility-card';
   selector: 'app-facilities-page',
   imports: [PageTitle, FilterBar, FacilityCard],
   templateUrl: './facilities-page.html',
-  styleUrl: './facilities-page.css',
+  styleUrl: './facilities-page.scss',
 })
 export class FacilitiesPage {}

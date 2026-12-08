@@ -1,0 +1,28 @@
+<!--
+  Skupni okvir za obrazca prijave in registracije.
+  [title] – naslov in podnaslov, privzeta vsebina – obrazec, [footer] – povezava pod obrazcem.
+-->
+<section class="auth container">
+  <div class="auth-card">
+    <div class="auth-head">
+      <span class="logo-mark">T</span>
+      <ng-content select="[title]" />
+    </div>
+
+    <ng-content />
+
+    <div class="auth-foot">
+      <ng-content select="[footer]" />
+    </div>
+  </div>
+
+  <aside class="auth-side">
+    <h2>Zakaj TerminHub?</h2>
+    <ul>
+      <li><span>✓</span> Vsi prosti termini na enem mestu</li>
+      <li><span>✓</span> Rezervacija v manj kot minuti</li>
+      <li><span>✓</span> Pregled in preklic rezervacij kadarkoli</li>
+      <li><span>✓</span> Brez klicanja in dvojnih rezervacij</li>
+    </ul>
+  </aside>
+</section>

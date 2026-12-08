@@ -3,8 +3,44 @@
   <p>Imaš vprašanje ali bi rad dodal svoje igrišče? Piši nam.</p>
 </app-page-title>
 
-<section class="section container">
-  <div class="contact">
+<section class="section container contact">
+  <div class="panel">
+    <h2>Pošlji sporočilo</h2>
+    <p class="muted">Odgovorimo v enem delovnem dnevu.</p>
+
+    <!-- Obrazec je v tej fazi samo vizualni. -->
+    <form class="form" novalidate>
+      <div class="form-row">
+        <label class="form-field">
+          Ime in priimek
+          <input type="text" placeholder="Janez Novak" />
+        </label>
+        <label class="form-field">
+          E-pošta
+          <input type="email" placeholder="ime@primer.si" />
+        </label>
+      </div>
+
+      <label class="form-field">
+        Zadeva
+        <select>
+          <option>Splošno vprašanje</option>
+          <option>Težava z rezervacijo</option>
+          <option>Dodajanje igrišča (za upravljavce)</option>
+          <option>Drugo</option>
+        </select>
+      </label>
+
+      <label class="form-field">
+        Sporočilo
+        <textarea placeholder="Napiši sporočilo ..."></textarea>
+      </label>
+
+      <button class="btn btn-primary send" type="button">Pošlji sporočilo</button>
+    </form>
+  </div>
+
+  <div class="info">
     <div class="panel">
       <h3>E-pošta</h3>
       <p>info&#64;terminhub.si</p>

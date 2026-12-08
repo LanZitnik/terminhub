@@ -1,6 +1,37 @@
 <app-hero />
 
 <section class="section container">
+  <h2>Izberi šport</h2>
+  <div class="sports">
+    <app-sport-tile>
+      <span icon>⚽</span>
+      Nogomet
+      <span count>4 igrišča</span>
+    </app-sport-tile>
+    <app-sport-tile class="kosarka">
+      <span icon>🏀</span>
+      Košarka
+      <span count>3 igrišča</span>
+    </app-sport-tile>
+    <app-sport-tile class="tenis">
+      <span icon>🎾</span>
+      Tenis
+      <span count>2 igrišči</span>
+    </app-sport-tile>
+    <app-sport-tile class="badminton">
+      <span icon>🏸</span>
+      Badminton
+      <span count>2 igrišči</span>
+    </app-sport-tile>
+    <app-sport-tile class="odbojka">
+      <span icon>🏐</span>
+      Odbojka
+      <span count>1 igrišče</span>
+    </app-sport-tile>
+  </div>
+</section>
+
+<section class="section container popular">
   <div class="section-head">
     <h2>Priljubljena igrišča</h2>
     <a routerLink="/igrisca">Vsa igrišča →</a>
@@ -50,5 +81,15 @@
         <p class="muted">Rezervacija je potrjena v nekaj sekundah.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="cta">
+    <div>
+      <h2>Upravljaš športni objekt?</h2>
+      <p>Dodaj svoja igrišča v TerminHub in imej vse rezervacije pregledno na enem mestu.</p>
+    </div>
+    <a routerLink="/kontakt" class="btn btn-primary">Kontaktiraj nas</a>
   </div>
 </section>

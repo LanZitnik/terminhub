@@ -1,10 +1,28 @@
-<section class="section container">
-  <div class="auth panel">
+<app-auth-card>
+  <div title>
     <h1>Prijava</h1>
-    <p class="muted">Prijavi se v svoj račun TerminHub in upravljaj svoje rezervacije.</p>
-
-    <div class="placeholder">Obrazec za prijavo (e-pošta, geslo) – izdelan bo v 3. tednu.</div>
-
-    <p class="switch">Še nimaš računa? <a routerLink="/registracija">Registriraj se</a></p>
+    <p class="muted">Dobrodošel nazaj! Prijavi se v svoj račun.</p>
   </div>
-</section>
+
+  <!-- Obrazec je v tej fazi samo vizualni; prava prijava (JWT) je načrtovana za kasneje. -->
+  <form class="form" novalidate>
+    <label class="form-field">
+      E-pošta
+      <input type="email" placeholder="ime@primer.si" autocomplete="email" />
+    </label>
+
+    <label class="form-field">
+      Geslo
+      <input type="password" placeholder="Vnesi geslo" autocomplete="current-password" />
+    </label>
+
+    <div class="options">
+      <label class="checkbox"><input type="checkbox" /> Zapomni si me</label>
+      <a href="#" class="forgot">Pozabljeno geslo?</a>
+    </div>
+
+    <button class="btn btn-primary btn-block" type="button">Prijava</button>
+  </form>
+
+  <p footer>Še nimaš računa? <a routerLink="/registracija">Registriraj se</a></p>
+</app-auth-card>

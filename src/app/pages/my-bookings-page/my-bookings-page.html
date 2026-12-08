@@ -4,8 +4,32 @@
 </app-page-title>
 
 <section class="section container">
-  <h2>Prihajajoče rezervacije</h2>
+  <div class="stats">
+    <app-stat-card>
+      <span label>Prihajajoče rezervacije</span>
+      <span value>3</span>
+      <span note>naslednja: 15. 12. ob 10:00</span>
+    </app-stat-card>
+    <app-stat-card>
+      <span label>Odigrani termini</span>
+      <span value>12</span>
+      <span note>v zadnjih 3 mesecih</span>
+    </app-stat-card>
+    <app-stat-card class="accent">
+      <span label>Najljubši šport</span>
+      <span value>Tenis</span>
+      <span note>7 rezervacij</span>
+    </app-stat-card>
+  </div>
 
+  <!-- Zavihki so zaenkrat samo vizualni (v 5. tednu Material Tabs). -->
+  <nav class="tabs">
+    <a href="#prihajajoce" class="tab active">Prihajajoče <span>3</span></a>
+    <a href="#pretekle" class="tab">Pretekle <span>2</span></a>
+    <a href="#preklicane" class="tab">Preklicane <span>1</span></a>
+  </nav>
+
+  <h2 id="prihajajoce">Prihajajoče</h2>
   <div class="list">
     <app-booking-item>
       <span date>15.<br />dec</span>
@@ -23,6 +47,30 @@
       <span date>20.<br />dec</span>
       <h3>Badminton center Koper</h3>
       <p class="muted">sobota · 09:00 – 10:00 · 12 €</p>
+    </app-booking-item>
+  </div>
+
+  <h2 id="pretekle">Pretekle</h2>
+  <div class="list">
+    <app-booking-item class="past">
+      <span date>2.<br />dec</span>
+      <h3>Teniško igrišče Tivoli</h3>
+      <p class="muted">torek · 17:00 – 18:00 · 18 €</p>
+    </app-booking-item>
+
+    <app-booking-item class="past">
+      <span date>28.<br />nov</span>
+      <h3>Nogometno igrišče Bežigrad</h3>
+      <p class="muted">petek · 20:00 – 21:00 · 60 €</p>
+    </app-booking-item>
+  </div>
+
+  <h2 id="preklicane">Preklicane</h2>
+  <div class="list">
+    <app-booking-item class="cancelled">
+      <span date>25.<br />nov</span>
+      <h3>Odbojka na mivki Kranj</h3>
+      <p class="muted">torek · 16:00 – 17:00 · 20 €</p>
     </app-booking-item>
   </div>
 </section>

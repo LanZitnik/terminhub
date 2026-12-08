@@ -6,7 +6,18 @@
 <section class="section container">
   <app-filter-bar />
 
-  <p class="muted result-count">Najdenih igrišč: 6</p>
+  <div class="toolbar">
+    <p class="muted">Najdenih igrišč: <strong>6</strong></p>
+    <label class="sort">
+      Razvrsti:
+      <select>
+        <option>Priporočeno</option>
+        <option>Cena: od najnižje</option>
+        <option>Cena: od najvišje</option>
+        <option>Abecedno</option>
+      </select>
+    </label>
+  </div>
 
   <div class="grid">
     <app-facility-card class="tenis">
@@ -51,4 +62,11 @@
       <span price>14 €/h</span>
     </app-facility-card>
   </div>
+
+  <nav class="pagination" aria-label="Strani">
+    <a href="#" class="page disabled">‹</a>
+    <a href="#" class="page current">1</a>
+    <a href="#" class="page">2</a>
+    <a href="#" class="page">›</a>
+  </nav>
 </section>

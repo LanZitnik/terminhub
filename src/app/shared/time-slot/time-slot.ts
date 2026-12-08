@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-time-slot',
   imports: [],
   templateUrl: './time-slot.html',
-  styleUrl: './time-slot.css',
+  styleUrl: './time-slot.scss',
 })
 export class TimeSlot {
 

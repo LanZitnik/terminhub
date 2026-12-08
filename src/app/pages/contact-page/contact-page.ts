@@ -5,6 +5,6 @@ import { PageTitle } from '../../shared/page-title/page-title';
   selector: 'app-contact-page',
   imports: [PageTitle],
   templateUrl: './contact-page.html',
-  styleUrl: './contact-page.css',
+  styleUrl: './contact-page.scss',
 })
 export class ContactPage {}

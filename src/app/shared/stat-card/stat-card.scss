@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.stat {
+  height: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3) var(--space-4);
+}
+
+.label {
+  display: block;
+  color: var(--color-muted);
+  font-size: var(--fs-sm);
+}
+
+.value {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--color-primary-dark);
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+:host(.accent) .stat {
+  border-left-color: var(--color-accent);
+}
+
+:host(.accent) .value {
+  color: #c2410c;
+}

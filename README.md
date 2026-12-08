@@ -86,6 +86,7 @@ App
 ├── <router-outlet>
 │   ├── HomePage
 │   │   ├── Hero
+│   │   ├── SportTile (×5)
 │   │   └── FacilityCard (×3)
 │   ├── FacilitiesPage
 │   │   ├── PageTitle
@@ -93,17 +94,23 @@ App
 │   │   └── FacilityCard (×več)
 │   ├── FacilityDetailPage
 │   │   ├── PageTitle
-│   │   └── TimeSlot (×več)
+│   │   ├── TimeSlot (×več)
+│   │   └── FacilityCard (×3)
 │   ├── LoginPage
+│   │   └── AuthCard
 │   ├── RegisterPage
+│   │   └── AuthCard
 │   ├── MyBookingsPage
 │   │   ├── PageTitle
+│   │   ├── StatCard (×3)
 │   │   └── BookingItem (×več)
 │   ├── AdminPage
 │   │   ├── PageTitle
+│   │   ├── StatCard (×4)
 │   │   └── BookingItem (×več)
 │   ├── AboutPage
-│   │   └── PageTitle
+│   │   ├── PageTitle
+│   │   └── StatCard (×4)
 │   └── ContactPage
 │       └── PageTitle
 └── Footer
@@ -130,8 +137,11 @@ App
 | `AdminPage` | `app-admin-page` | Tabela igrišč, rezervacije, urejanje |
 | `AboutPage` | `app-about-page` | Informacije o aplikaciji |
 | `ContactPage` | `app-contact-page` | Kontaktni podatki in obrazec |
+| `AuthCard` | `app-auth-card` | Skupni okvir obrazcev za prijavo in registracijo s stranskim pasom prednosti (**večkrat uporabljena**, dodana v 3. tednu) |
+| `StatCard` | `app-stat-card` | Okvirček s številko, oznako in opombo (**večkrat uporabljena**, dodana v 3. tednu) |
+| `SportTile` | `app-sport-tile` | Ploščica športa s številom igrišč (**večkrat uporabljena**, dodana v 3. tednu) |
 
-Skupaj: **17 lastnih komponent**, od tega **4 večkrat uporabljene**, **9 prikazov**.
+Skupaj: **20 lastnih komponent**, od tega **7 večkrat uporabljenih**, **9 prikazov**.
 
 ### Sestavljanje komponent (2. teden)
 
@@ -157,9 +167,14 @@ V 2. tednu še ne uporabljamo `@if`, `@for` in `input()`. Kljub temu so skupne k
 | Skupna komponenta | Uporabljena v |
 |---|---|
 | `PageTitle` | FacilitiesPage, FacilityDetailPage, MyBookingsPage, AdminPage, AboutPage, ContactPage |
-| `FacilityCard` | HomePage (×3), FacilitiesPage (×6) |
-| `BookingItem` | MyBookingsPage (×3), AdminPage (×2) |
+| `FacilityCard` | HomePage (×3), FacilitiesPage (×6), FacilityDetailPage (×3) |
+| `BookingItem` | MyBookingsPage (×6), AdminPage (×3) |
 | `TimeSlot` | FacilityDetailPage (×6) |
+| `AuthCard` | LoginPage, RegisterPage |
+| `StatCard` | MyBookingsPage (×3), AdminPage (×4), AboutPage (×4) |
+| `SportTile` | HomePage (×5) |
+
+Stanje rezervacije v `BookingItem` določa razred: privzeto *aktivna*, `class="past"` *zaključena*, `class="cancelled"` *preklicana* (skrije gumb Prekliči in spremeni barvo oznake).
 
 ### Struktura map
 
@@ -168,14 +183,15 @@ src/app/
 ├── layout/   (header, footer)
 ├── pages/    (home-page, facilities-page, facility-detail-page, login-page,
 │              register-page, my-bookings-page, admin-page, about-page, contact-page)
-└── shared/   (hero, facility-card, filter-bar, page-title, time-slot, booking-item)
+└── shared/   (hero, facility-card, filter-bar, page-title, time-slot, booking-item,
+               auth-card, stat-card, sport-tile)
 ```
 
 ## Uporabljene tehnologije
 
 | Področje | Tehnologija |
 |---|---|
-| Čelni del | Angular 20, TypeScript, HTML, CSS |
+| Čelni del | Angular 20, TypeScript, HTML, SCSS |
 | UI komponente (5. teden) | Angular Material (toolbar, button, card, form field/input, select, datepicker, tabs, table) |
 | Ikone (5. teden) | Font Awesome prek `@fortawesome/angular-fontawesome` (uvoz v TypeScriptu, prikaz z `<fa-icon>`) |
 | Orodja | Git/GitHub, Visual Studio Code, Figma ali papir (osnutki), Markdown (načrt dela) |
@@ -240,7 +256,18 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 
 ### 3. teden
 
-*(izpolnite med delom)*
+- **Načrtovano:** obrazci za prijavo, registracijo in druge postopke; statični prikazi seznamov, kartic in podrobnosti; izločanje ponavljajočih se elementov v komponente; postavitev, tipografija, barve, razmiki; preverjanje na različnih zaslonih.
+- **Izdelano:**
+  - obrazci (samo vizualni): prijava, registracija, kontaktni obrazec, v admin plošči obrazca *Dodaj igrišče* in *Dodaj termine*;
+  - skupni slogi obrazcev v `styles.scss` (`.form`, `.form-row`, `.form-field`, `.checkbox`) – vsi obrazci imajo enak videz in stanje fokusa;
+  - tri nove skupne komponente: `AuthCard` (prijava + registracija), `StatCard` (moje rezervacije, admin, o nas), `SportTile` (domača stran);
+  - `BookingItem` dobil tri stanja (aktivna, zaključena, preklicana);
+  - domača stran: izbira športa, poziv za upravljavce objektov; seznam igrišč: razvrščanje in oštevilčenje strani; podrobnosti igrišča: podatki, oprema, pravila, legenda terminov, podobna igrišča; moje rezervacije: povzetek, zavihki, pretekle in preklicane rezervacije; admin: statistika, zavihki, iskanje, stanje igrišč, tabela uporabnikov z vlogami; O nas: poslanstvo, številke, ciljne skupine;
+  - tipografska lestvica (`--fs-*`) in lestvica razmikov (`--space-*`) v CSS spremenljivkah;
+  - vse slogovne datoteke (globalni `styles.scss` in slogi vseh 20 komponent) pretvorjene iz CSS v **SCSS**; v `angular.json` nastavljen SCSS kot privzeti slog za nove komponente (`ng generate component` odslej ustvari `.scss`);
+  - preverjen prikaz pri širini 1280 px in 500 px.
+- **Težave:** v obrazcu so oznaka polja in pripis »(neobvezno)« v stolpčni postavitvi padli v dve vrstici – rešeno z ovojem v en `<span>`; zavihki in iskanje so brez logike samo vizualni, delovali bodo v 5. tednu (Material Tabs) oziroma z zalednim delom.
+- **Sledi:** 4. teden: pregled podvajanja (npr. sloge zavihkov in tabel ima več strani), dodatne skupne komponente, izboljšave uporabniške izkušnje in odzivnosti.
 
 ### 4. teden
 

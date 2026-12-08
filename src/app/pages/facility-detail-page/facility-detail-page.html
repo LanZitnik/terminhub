@@ -14,10 +14,27 @@
         Peščeno teniško igrišče v parku Tivoli z nočno razsvetljavo.
         Na voljo so garderobe s tuši in brezplačno parkirišče ob objektu.
       </p>
-      <ul class="facts">
-        <li><strong>Naslov:</strong> Celovška cesta 25, Ljubljana</li>
-        <li><strong>Podlaga:</strong> pesek</li>
-        <li><strong>Odprto:</strong> vsak dan 8:00 – 22:00</li>
+      <dl class="facts">
+        <dt>Naslov</dt><dd>Celovška cesta 25, Ljubljana</dd>
+        <dt>Podlaga</dt><dd>pesek</dd>
+        <dt>Odprto</dt><dd>vsak dan 8:00 – 22:00</dd>
+        <dt>Cena</dt><dd>15 €/h (po 18. uri 18 €/h)</dd>
+      </dl>
+
+      <h3>Oprema in storitve</h3>
+      <ul class="chips">
+        <li>Razsvetljava</li>
+        <li>Garderobe</li>
+        <li>Tuši</li>
+        <li>Parkirišče</li>
+        <li>Izposoja loparjev</li>
+      </ul>
+
+      <h3>Pravila</h3>
+      <ul class="rules">
+        <li>Rezervacijo lahko brezplačno prekličeš do 24 ur pred terminom.</li>
+        <li>Obvezna je primerna športna obutev.</li>
+        <li>Plačilo na recepciji pred začetkom termina.</li>
       </ul>
     </div>
 
@@ -36,6 +53,37 @@
         <app-time-slot>12:00 – 13:00</app-time-slot>
         <app-time-slot>13:00 – 14:00</app-time-slot>
       </div>
+
+      <div class="legend">
+        <span><i class="dot free"></i> prost termin</span>
+        <span><i class="dot busy"></i> zaseden termin</span>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="section container similar">
+  <h2>Podobna igrišča</h2>
+  <div class="grid">
+    <app-facility-card class="tenis">
+      <span sport>Tenis</span>
+      <h3>Tenis klub Celje</h3>
+      <p class="muted">Celje · trda podlaga</p>
+      <span price>14 €/h</span>
+    </app-facility-card>
+
+    <app-facility-card class="tenis">
+      <span sport>Tenis</span>
+      <h3>Teniški center Kranj</h3>
+      <p class="muted">Kranj · pokrita igrišča</p>
+      <span price>18 €/h</span>
+    </app-facility-card>
+
+    <app-facility-card class="badminton">
+      <span sport>Badminton</span>
+      <h3>Badminton center Koper</h3>
+      <p class="muted">Koper · 4 igrišča</p>
+      <span price>12 €/h</span>
+    </app-facility-card>
   </div>
 </section>

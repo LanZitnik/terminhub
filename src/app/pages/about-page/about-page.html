@@ -3,34 +3,63 @@
   <p>Zakaj smo ustvarili TerminHub.</p>
 </app-page-title>
 
-<section class="section container">
-  <div class="about">
-    <div class="panel">
+<section class="section container about">
+  <div class="intro">
+    <div>
       <h2>Naše poslanstvo</h2>
       <p>
         Rezervacije športnih igrišč se pogosto še vedno dogajajo po telefonu ali e-pošti.
         Pregleda nad prostimi termini ni, prihaja do dvojnih rezervacij in nepotrebnega usklajevanja.
-        TerminHub vse to združi na enem mestu.
+      </p>
+      <p>
+        TerminHub vse to združi na enem mestu: rekreativci vidijo proste termine in jih rezervirajo v nekaj klikih,
+        upravljavci objektov pa imajo pregled nad vsemi rezervacijami.
       </p>
     </div>
+    <div class="intro-img"></div>
+  </div>
 
-    <div class="panel">
-      <h2>Za koga je TerminHub?</h2>
-      <ul>
-        <li>za rekreativce in skupine prijateljev,</li>
-        <li>za športna društva in ekipe,</li>
-        <li>za šole,</li>
-        <li>za upravljavce športnih objektov.</li>
-      </ul>
-    </div>
+  <div class="stats">
+    <app-stat-card>
+      <span label>Športi</span>
+      <span value>5</span>
+    </app-stat-card>
+    <app-stat-card>
+      <span label>Igrišča</span>
+      <span value>12</span>
+    </app-stat-card>
+    <app-stat-card>
+      <span label>Mesta</span>
+      <span value>6</span>
+    </app-stat-card>
+    <app-stat-card class="accent">
+      <span label>Uporabniki</span>
+      <span value>210</span>
+    </app-stat-card>
+  </div>
 
+  <h2>Za koga je TerminHub?</h2>
+  <div class="audience">
     <div class="panel">
-      <h2>V številkah</h2>
-      <div class="numbers">
-        <div><strong>5</strong><span class="muted">športov</span></div>
-        <div><strong>12</strong><span class="muted">igrišč</span></div>
-        <div><strong>6</strong><span class="muted">mest</span></div>
-      </div>
+      <h3>Rekreativci</h3>
+      <p class="muted">Hitro najdejo prosto igrišče v bližini in ga rezervirajo brez klicanja.</p>
     </div>
+    <div class="panel">
+      <h3>Društva in ekipe</h3>
+      <p class="muted">Imajo pregled nad vsemi treningi in tekmami na enem mestu.</p>
+    </div>
+    <div class="panel">
+      <h3>Šole</h3>
+      <p class="muted">Lažje organizirajo športne dneve in zunanje dejavnosti.</p>
+    </div>
+    <div class="panel">
+      <h3>Upravljavci objektov</h3>
+      <p class="muted">Urejajo igrišča in termine ter spremljajo zasedenost.</p>
+    </div>
+  </div>
+
+  <div class="cta panel">
+    <p>Imaš vprašanje ali predlog?</p>
+    <a routerLink="/kontakt" class="btn btn-primary">Kontaktiraj nas</a>
   </div>
 </section>

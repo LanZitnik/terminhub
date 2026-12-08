@@ -1,0 +1,36 @@
+.contact {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.info .panel {
+  padding: var(--space-3) var(--space-4);
+}
+
+.info h3 {
+  font-size: var(--fs-base);
+  color: var(--color-primary-dark);
+  margin-bottom: var(--space-1);
+}
+
+.info p {
+  margin: 0;
+}
+
+.send {
+  align-self: flex-start;
+}
+
+@media (max-width: 800px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

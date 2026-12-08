@@ -5,52 +5,186 @@
 
 <section class="section container">
   <div class="stats">
-    <div class="stat panel"><span class="muted">Igrišča</span><strong>12</strong></div>
-    <div class="stat panel"><span class="muted">Rezervacije danes</span><strong>34</strong></div>
-    <div class="stat panel"><span class="muted">Uporabniki</span><strong>210</strong></div>
+    <app-stat-card>
+      <span label>Igrišča</span>
+      <span value>12</span>
+      <span note>v 6 mestih</span>
+    </app-stat-card>
+    <app-stat-card>
+      <span label>Rezervacije danes</span>
+      <span value>34</span>
+      <span note>+12 % glede na včeraj</span>
+    </app-stat-card>
+    <app-stat-card>
+      <span label>Uporabniki</span>
+      <span value>210</span>
+      <span note>8 novih ta teden</span>
+    </app-stat-card>
+    <app-stat-card class="accent">
+      <span label>Zasedenost</span>
+      <span value>72 %</span>
+      <span note>povprečje tega tedna</span>
+    </app-stat-card>
   </div>
 
-  <div class="panel">
-    <div class="table-head">
+  <!-- Zavihki so zaenkrat samo vizualni (v 5. tednu Material Tabs). -->
+  <nav class="tabs">
+    <a href="#igrisca" class="tab active">Igrišča</a>
+    <a href="#termini" class="tab">Termini</a>
+    <a href="#rezervacije" class="tab">Rezervacije</a>
+    <a href="#uporabniki" class="tab">Uporabniki</a>
+  </nav>
+
+  <!-- IGRIŠČA -->
+  <div class="panel" id="igrisca">
+    <div class="panel-head">
       <h2>Igrišča</h2>
-      <button class="btn btn-primary btn-small" type="button">+ Dodaj igrišče</button>
+      <input class="search" type="search" placeholder="Išči igrišče ..." />
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Naziv</th><th>Šport</th><th>Lokacija</th><th>Cena/h</th><th>Akcije</th></tr>
+          <tr><th>Naziv</th><th>Šport</th><th>Lokacija</th><th>Cena/h</th><th>Stanje</th><th>Akcije</th></tr>
         </thead>
         <tbody>
           <tr>
             <td>Teniško igrišče Tivoli</td><td>Tenis</td><td>Ljubljana</td><td>15 €</td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+            <td><span class="status on">aktivno</span></td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
           <tr>
             <td>Športna dvorana Center</td><td>Košarka</td><td>Maribor</td><td>40 €</td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+            <td><span class="status on">aktivno</span></td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
           <tr>
             <td>Badminton center Koper</td><td>Badminton</td><td>Koper</td><td>12 €</td>
-            <td><button class="btn btn-outline btn-small" type="button">Uredi</button> <button class="btn btn-small danger" type="button">Izbriši</button></td>
+            <td><span class="status on">aktivno</span></td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
+          </tr>
+          <tr>
+            <td>Odbojka na mivki Kranj</td><td>Odbojka</td><td>Kranj</td><td>20 €</td>
+            <td><span class="status off">zaprto (zima)</span></td>
+            <td><button class="btn btn-outline btn-small" type="button">Uredi</button><button class="btn btn-small danger" type="button">Izbriši</button></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <h2 class="recent-title">Zadnje rezervacije</h2>
+  <!-- OBRAZCA ZA DODAJANJE -->
+  <div class="forms">
+    <div class="panel">
+      <h2>Dodaj igrišče</h2>
+      <form class="form" novalidate>
+        <label class="form-field">
+          Naziv
+          <input type="text" placeholder="npr. Teniško igrišče Tivoli" />
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            Šport
+            <select>
+              <option>Nogomet</option>
+              <option>Košarka</option>
+              <option>Tenis</option>
+              <option>Badminton</option>
+              <option>Odbojka</option>
+            </select>
+          </label>
+          <label class="form-field">
+            Cena na uro (€)
+            <input type="number" placeholder="15" />
+          </label>
+        </div>
+        <label class="form-field">
+          Lokacija
+          <input type="text" placeholder="Naslov, mesto" />
+        </label>
+        <label class="form-field">
+          Opis
+          <textarea placeholder="Kratek opis igrišča ..."></textarea>
+        </label>
+        <button class="btn btn-primary" type="button">Shrani igrišče</button>
+      </form>
+    </div>
+
+    <div class="panel" id="termini">
+      <h2>Dodaj termine</h2>
+      <form class="form" novalidate>
+        <label class="form-field">
+          Igrišče
+          <select>
+            <option>Teniško igrišče Tivoli</option>
+            <option>Športna dvorana Center</option>
+            <option>Badminton center Koper</option>
+          </select>
+        </label>
+        <label class="form-field">
+          Datum
+          <input type="date" />
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            Od
+            <input type="time" value="08:00" />
+          </label>
+          <label class="form-field">
+            Do
+            <input type="time" value="22:00" />
+          </label>
+        </div>
+        <label class="form-field">
+          Dolžina termina
+          <select>
+            <option>60 minut</option>
+            <option>90 minut</option>
+            <option>120 minut</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="button">Ustvari termine</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REZERVACIJE -->
+  <h2 class="block-title" id="rezervacije">Zadnje rezervacije</h2>
   <div class="list">
     <app-booking-item>
       <span date>15.<br />dec</span>
       <h3>Teniško igrišče Tivoli – Janez Novak</h3>
-      <p class="muted">10:00 – 11:00</p>
+      <p class="muted">10:00 – 11:00 · 15 €</p>
     </app-booking-item>
 
     <app-booking-item>
       <span date>17.<br />dec</span>
       <h3>Športna dvorana Center – Ana Kovač</h3>
-      <p class="muted">18:00 – 19:00</p>
+      <p class="muted">18:00 – 19:00 · 40 €</p>
     </app-booking-item>
+
+    <app-booking-item class="cancelled">
+      <span date>14.<br />dec</span>
+      <h3>Badminton center Koper – Luka Horvat</h3>
+      <p class="muted">09:00 – 10:00 · 12 €</p>
+    </app-booking-item>
+  </div>
+
+  <!-- UPORABNIKI -->
+  <div class="panel users" id="uporabniki">
+    <h2>Uporabniki</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ime in priimek</th><th>E-pošta</th><th>Vloga</th><th>Rezervacije</th><th>Registriran</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Janez Novak</td><td>janez.novak&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>12</td><td>3. 9. 2026</td></tr>
+          <tr><td>Ana Kovač</td><td>ana.kovac&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>5</td><td>21. 10. 2026</td></tr>
+          <tr><td>Luka Horvat</td><td>luka.horvat&#64;primer.si</td><td><span class="role">uporabnik</span></td><td>2</td><td>30. 11. 2026</td></tr>
+          <tr><td>Maja Admin</td><td>admin&#64;terminhub.si</td><td><span class="role admin">administrator</span></td><td>–</td><td>1. 9. 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
