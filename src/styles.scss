@@ -231,6 +231,7 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-3);
+  align-items: start; // polje s pripisom (mat-hint) ne raztegne sosednjega polja
 }
 
 /* ===== Angular Material + Font Awesome ===== */

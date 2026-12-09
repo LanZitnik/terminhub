@@ -74,6 +74,26 @@ User 1 ──── N Booking N ──── 1 TimeSlot N ──── 1 Facilit
 
 Osnutki 6 glavnih zaslonov (namizna in mobilna različica, z označenimi mejami komponent): [docs/TerminHub_osnutki_zaslonov.pdf](docs/TerminHub_osnutki_zaslonov.pdf)
 
+### Posnetki zaslona končnega vmesnika
+
+Posnetki vseh 9 prikazov so v mapi [docs/posnetki/](docs/posnetki/), vsak v namizni (1280 px) in mobilni (500 px) različici.
+
+| Prikaz | Namizje | Mobilno |
+|---|---|---|
+| Domača stran | [01-domov-namizje.png](docs/posnetki/01-domov-namizje.png) | [01-domov-mobilno.png](docs/posnetki/01-domov-mobilno.png) |
+| Seznam igrišč | [02-igrisca-namizje.png](docs/posnetki/02-igrisca-namizje.png) | [02-igrisca-mobilno.png](docs/posnetki/02-igrisca-mobilno.png) |
+| Podrobnosti igrišča | [03-podrobnosti-igrisca-namizje.png](docs/posnetki/03-podrobnosti-igrisca-namizje.png) | [03-podrobnosti-igrisca-mobilno.png](docs/posnetki/03-podrobnosti-igrisca-mobilno.png) |
+| Prijava | [04-prijava-namizje.png](docs/posnetki/04-prijava-namizje.png) | [04-prijava-mobilno.png](docs/posnetki/04-prijava-mobilno.png) |
+| Registracija | [05-registracija-namizje.png](docs/posnetki/05-registracija-namizje.png) | [05-registracija-mobilno.png](docs/posnetki/05-registracija-mobilno.png) |
+| Moje rezervacije | [06-moje-rezervacije-namizje.png](docs/posnetki/06-moje-rezervacije-namizje.png) | [06-moje-rezervacije-mobilno.png](docs/posnetki/06-moje-rezervacije-mobilno.png) |
+| Nadzorna plošča (admin) | [07-admin-namizje.png](docs/posnetki/07-admin-namizje.png) | [07-admin-mobilno.png](docs/posnetki/07-admin-mobilno.png) |
+| O nas | [08-o-nas-namizje.png](docs/posnetki/08-o-nas-namizje.png) | [08-o-nas-mobilno.png](docs/posnetki/08-o-nas-mobilno.png) |
+| Kontakt | [09-kontakt-namizje.png](docs/posnetki/09-kontakt-namizje.png) | [09-kontakt-mobilno.png](docs/posnetki/09-kontakt-mobilno.png) |
+
+![Domača stran](docs/posnetki/01-domov-namizje.png)
+
+![Podrobnosti igrišča z izbiro termina](docs/posnetki/03-podrobnosti-igrisca-namizje.png)
+
 ## Angular komponente
 
 Projekt uporablja Angular 20, zato Angular CLI ustvari komponente po novem slogovnem vodiču: brez pripone `Component` (npr. razred `Header` v datoteki `header.ts`, selektor `app-header`). Vse komponente so samostojne (standalone).
@@ -106,14 +126,13 @@ App
 │   ├── MyBookingsPage
 │   │   ├── PageTitle
 │   │   ├── StatCard (×3)
-│   │   ├── SectionHeader (×3)
-│   │   └── BookingItem (×več) → Badge
+│   │   └── BookingItem (×6, v zavihkih mat-tab) → Badge
 │   ├── AdminPage
 │   │   ├── PageTitle
 │   │   ├── StatCard (×4)
-│   │   ├── SectionHeader (×3)
+│   │   ├── SectionHeader (×2)
 │   │   ├── Badge (×8)
-│   │   └── BookingItem (×več) → Badge
+│   │   └── BookingItem (×3) → Badge
 │   ├── AboutPage
 │   │   ├── PageTitle
 │   │   ├── StatCard (×4)
@@ -182,8 +201,8 @@ V 2. tednu še ne uporabljamo `@if`, `@for` in `input()`. Kljub temu so skupne k
 | `AuthCard` | LoginPage, RegisterPage |
 | `StatCard` | MyBookingsPage (×3), AdminPage (×4), AboutPage (×4) |
 | `SportTile` | HomePage (×5) |
-| `Badge` | AdminPage (×8), FacilityDetailPage (×5), znotraj `BookingItem` in `TimeSlot` |
-| `SectionHeader` | HomePage (×3), MyBookingsPage (×3), AdminPage (×3), FacilityDetailPage, AboutPage |
+| `Badge` | AdminPage (×8, od tega 4 v vrsticah Material tabele), FacilityDetailPage (×5), znotraj `BookingItem` in `TimeSlot` |
+| `SectionHeader` | HomePage (×3), AdminPage (×2), FacilityDetailPage, AboutPage |
 
 Komponente so sestavljene tudi med seboj: `BookingItem` in `TimeSlot` za prikaz stanja uporabljata `Badge`.
 
@@ -255,6 +274,27 @@ ng build
 ```
 
 Rezultat se shrani v mapo `dist/terminhub`.
+
+**Testi:**
+
+```bash
+ng test --watch=false
+```
+
+Testi (Karma + Jasmine) preverijo, da se korenska komponenta izriše z glavo in nogo ter da se vseh 9 prikazov iz usmerjevalnika ustvari brez napak in vsebuje glavni naslov (`src/app/pages/pages.spec.ts`). Karma potrebuje brskalnik Chrome; na računalniku samo z Edge pred zagonom nastavite pot do brskalnika, npr. v PowerShellu `$env:CHROME_BIN = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"`.
+
+## Izpolnjevanje zahtev naloge
+
+| Zahteva | Izvedba |
+|---|---|
+| Vsaj 8 lastnih komponent | 22 komponent (2 postavitveni, 9 strani, 11 skupnih) |
+| Vsaj 2 večkrat uporabljeni komponenti | 9 skupnih komponent, uporabljenih večkrat (glej [Sestavljanje komponent](#sestavljanje-komponent-2-teden)) |
+| Vsaj 4 različni prikazi | 9 prikazov z lastnimi potmi |
+| Vsaj 4 vrste komponent Angular Material | 8 vrst: Button, Menu, Form Field + Input, Select, Checkbox, Datepicker, Tabs, Table |
+| Vsaj 5 ikon Font Awesome, uvoženih v TypeScriptu | 30 ikon, prikaz z `<fa-icon>` (brez `<i class>` in CDN) |
+| Odzivna postavitev | točke preloma 600 / 800 / 960 px, mobilni meni; preverjeno pri 1280 px in 500 px |
+| README s tedenskim dnevnikom | ta dokument |
+| Načrt nalog | [docs/nacrt-dela.md](docs/nacrt-dela.md) |
 
 ## Organizacija dela
 
@@ -359,7 +399,15 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
 
 ### 6. teden
 
-*(izpolnite med delom)*
+- **Načrtovano:** preverjanje zagona, prevajanja in vseh prikazov, popravki, posnetki zaslona, končni README, predstavitev in oddaja.
+- **Izdelano:**
+  - `ng build` in `ng serve` delujeta brez napak in opozoril;
+  - dodan test `pages.spec.ts`, ki ustvari vseh 9 prikazov iz usmerjevalnika in preveri glavni naslov; vseh 12 testov uspešnih (`ng test --watch=false`);
+  - pregled vseh strani na namizju (1280 px) in telefonu (500 px), vključno z vsemi zavihki na straneh Moje rezervacije in Admin;
+  - popravki: v obrazcih z dvema poljema v vrsti se polje brez pripisa ni več raztegnilo do višine soseda s pripisom (`align-items: start` v `.form-row`); poljem Ime, Priimek in Geslo pri registraciji dodane ikone, enako kot pri prijavi; okrasne pike niso več elementi `<i>`, ampak `<span>`, da se ne mešajo z ikonami;
+  - posnetki vseh 9 prikazov v namizni in mobilni različici v `docs/posnetki/`;
+  - končni README: razdelek o izpolnjevanju zahtev, posnetki zaslona, navodila za teste, posodobljena hierarhija komponent.
+- **Težave:** urejevalnik VS Code uporablja TypeScript 6, projekt pa 5.9, zato je v `tsconfig.app.json` javil napako o manjkajočem `rootDir` – dodan `"rootDir": "./src"`, ki deluje z obema različicama; Karma privzeto išče Chrome – testi so bili zagnani z Edge prek spremenljivke `CHROME_BIN`.
 
 ## Neimplementirane funkcionalnosti in nadaljnji razvoj
 

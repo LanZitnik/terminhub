@@ -68,10 +68,10 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 
 | Naslov | Opis | Rok | Stanje |
 |---|---|---|---|
-| Preverjanje zagona in prevajanja | `ng serve`, `ng build` brez napak | 12. 1. 2027 | Načrtovano |
-| Preverjanje prikazov | Vse komponente na računalniku in mobilnem zaslonu | 13. 1. 2027 | Načrtovano |
-| Popravki | Vizualne in strukturne napake | 14. 1. 2027 | Načrtovano |
-| Posnetki zaslona | Posnetki končnega vmesnika v `docs/` | 15. 1. 2027 | Načrtovano |
-| Končni README | Dopolniti vse razdelke | 16. 1. 2027 | Načrtovano |
+| Preverjanje zagona in prevajanja | `ng serve`, `ng build`, `ng test` brez napak | 12. 1. 2027 | Zaključeno |
+| Preverjanje prikazov | Vse komponente na računalniku in mobilnem zaslonu | 13. 1. 2027 | Zaključeno |
+| Popravki | Vizualne in strukturne napake | 14. 1. 2027 | Zaključeno |
+| Posnetki zaslona | Posnetki končnega vmesnika v `docs/posnetki/` | 15. 1. 2027 | Zaključeno |
+| Končni README | Dopolniti vse razdelke | 16. 1. 2027 | Zaključeno |
 | Predstavitev | Kratka predstavitev aplikacije in komponent | 16. 1. 2027 | Načrtovano |
 | Oddaja v Moodle | Povezava do repozitorija, osnutki, načrt dela, posnetki | 17. 1. 2027 | Načrtovano |

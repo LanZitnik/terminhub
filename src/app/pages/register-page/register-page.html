@@ -9,10 +9,12 @@
     <div class="form-row">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Ime</mat-label>
+        <fa-icon matPrefix class="field-icon" [icon]="icons.user" />
         <input matInput placeholder="Janez" autocomplete="given-name" />
       </mat-form-field>
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Priimek</mat-label>
+        <fa-icon matPrefix class="field-icon" [icon]="icons.user" />
         <input matInput placeholder="Novak" autocomplete="family-name" />
       </mat-form-field>
     </div>
@@ -33,11 +35,13 @@
     <div class="form-row">
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Geslo</mat-label>
+        <fa-icon matPrefix class="field-icon" [icon]="icons.password" />
         <input matInput type="password" autocomplete="new-password" />
         <mat-hint>Vsaj 8 znakov</mat-hint>
       </mat-form-field>
       <mat-form-field appearance="outline" subscriptSizing="dynamic">
         <mat-label>Ponovi geslo</mat-label>
+        <fa-icon matPrefix class="field-icon" [icon]="icons.password" />
         <input matInput type="password" autocomplete="new-password" />
       </mat-form-field>
     </div>
