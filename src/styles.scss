@@ -272,3 +272,40 @@ a {
     --space-6: 2.5rem;
   }
 }
+
+/* ===== Meniji (Material Menu) ===== */
+
+/* Ikona pred besedilom postavke v meniju */
+.mat-mdc-menu-item .menu-icon {
+  width: 1.1rem;
+  margin-right: 0.75rem;
+  color: var(--color-muted);
+}
+
+.mat-mdc-menu-item.logout {
+  --mat-menu-item-label-text-color: var(--color-danger);
+
+  .menu-icon {
+    color: var(--color-danger);
+  }
+}
+
+/* Glava uporabniškega menija: ime, e-pošta, vloga */
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  font-size: var(--fs-sm);
+  color: var(--color-muted);
+
+  strong {
+    color: var(--color-heading);
+    font-weight: 500;
+  }
+
+  .role {
+    color: var(--color-primary-text);
+    font-size: 0.8rem;
+  }
+}

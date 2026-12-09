@@ -146,7 +146,7 @@ App
 
 | Komponenta | Selektor | Opis |
 |---|---|---|
-| `Header` | `app-header` | Logotip, navigacija, gumba Prijava in Registracija; na ožjih zaslonih mobilni meni (Material Menu) |
+| `Header` | `app-header` | Logotip, navigacija, gumba Prijava in Registracija oziroma uporabniški meni z odjavo; na ožjih zaslonih mobilni meni (Material Menu) |
 | `Footer` | `app-footer` | Povezave, kontakt, avtorske pravice |
 | `HomePage` | `app-home-page` | Domača stran: hero in kartice priljubljenih igrišč |
 | `Hero` | `app-hero` | Uvodni razdelek z naslovom in gumbom |
@@ -291,7 +291,7 @@ Testi (Karma + Jasmine) preverijo, da se korenska komponenta izriše z glavo in 
 | Vsaj 2 večkrat uporabljeni komponenti | 9 skupnih komponent, uporabljenih večkrat (glej [Sestavljanje komponent](#sestavljanje-komponent-2-teden)) |
 | Vsaj 4 različni prikazi | 9 prikazov z lastnimi potmi |
 | Vsaj 4 vrste komponent Angular Material | 8 vrst: Button, Menu, Form Field + Input, Select, Checkbox, Datepicker, Tabs, Table |
-| Vsaj 5 ikon Font Awesome, uvoženih v TypeScriptu | 30 ikon, prikaz z `<fa-icon>` (brez `<i class>` in CDN) |
+| Vsaj 5 ikon Font Awesome, uvoženih v TypeScriptu | 35 ikon, prikaz z `<fa-icon>` (brez `<i class>` in CDN) |
 | Odzivna postavitev | točke preloma 600 / 800 / 960 px, mobilni meni; preverjeno pri 1280 px in 500 px |
 | README s tedenskim dnevnikom | ta dokument |
 | Načrt nalog | [docs/nacrt-dela.md](docs/nacrt-dela.md) |
@@ -374,7 +374,7 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
     | Komponenta | Kje |
     |---|---|
     | Button (`matButton` filled/outlined), Icon Button | glava, hero, kartice igrišč, termini, rezervacije, obrazci, admin |
-    | Menu | mobilni meni v glavi (gumb s tremi črtami) |
+    | Menu | mobilni meni v glavi (gumb s tremi črtami), uporabniški meni z odjavo (6. teden, skupaj z Divider) |
     | Form Field + Input | filtri, prijava, registracija, kontakt, iskanje in obrazci v adminu |
     | Select | filtri (šport, lokacija), kontakt (zadeva), admin (šport, igrišče, dolžina termina) |
     | Checkbox | prijava (zapomni si me), registracija (pogoji uporabe) |
@@ -407,7 +407,9 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
   - pregled vseh strani na namizju (1280 px) in telefonu (500 px), vključno z vsemi zavihki na straneh Moje rezervacije in Admin;
   - popravki: v obrazcih z dvema poljema v vrsti se polje brez pripisa ni več raztegnilo do višine soseda s pripisom (`align-items: start` v `.form-row`); poljem Ime, Priimek in Geslo pri registraciji dodane ikone, enako kot pri prijavi; okrasne pike niso več elementi `<i>`, ampak `<span>`, da se ne mešajo z ikonami;
   - posnetki vseh 9 prikazov v namizni in mobilni različici v `docs/posnetki/`;
-  - končni README: razdelek o izpolnjevanju zahtev, posnetki zaslona, navodila za teste, posodobljena hierarhija komponent.
+  - končni README: razdelek o izpolnjevanju zahtev, posnetki zaslona, navodila za teste, posodobljena hierarhija komponent;
+  - **uporabniški meni z odjavo** v glavi: krog z začetnicama, ime ter Material Menu s podatki o uporabniku, povezavami Moje rezervacije in Nadzorna plošča (samo administrator), onemogočenim Urejanjem profila in Odjavo. Ker prave prijave še ni, glava stanje »prijavljen« posnema glede na pot: na `/moje-rezervacije` prikaže uporabnika Janeza Novaka, na `/admin` administratorko Majo Admin, drugje gumba Prijava in Registracija. Odjava vodi na domačo stran, kjer se spet pokažeta gumba. Za to je prvič uporabljen nadzorni tok `@if` in signal, izpeljan iz dogodkov usmerjevalnika;
+  - predstavitev aplikacije (13 diapozitivov): problem, vloge, prikazi, rezervacija termina, struktura komponent, ponovna uporaba, Angular Material, Font Awesome, odzivnost, potek dela in nadaljnji razvoj.
 - **Težave:** urejevalnik VS Code uporablja TypeScript 6, projekt pa 5.9, zato je v `tsconfig.app.json` javil napako o manjkajočem `rootDir` – dodan `"rootDir": "./src"`, ki deluje z obema različicama; Karma privzeto išče Chrome – testi so bili zagnani z Edge prek spremenljivke `CHROME_BIN`.
 - **Sledi:** predstavitev aplikacije in oddaja v Moodle (povezava do repozitorija, osnutki, načrt dela, posnetki zaslona); nadaljnji razvoj po spodnjem načrtu.
 
@@ -417,7 +419,7 @@ Spodnje funkcionalnosti so načrtovane, vendar v tej vaji niso izdelane:
 
 - Node.js/Express strežnik in REST API
 - Podatkovna baza in trajno shranjevanje podatkov
-- Prava registracija, prijava in odjava (JWT)
+- Prava registracija, prijava in odjava (JWT); uporabniški meni v glavi stanje prijave zaenkrat le posnema glede na odprto stran
 - Avtorizacija po vlogah (route guards)
 - Urejanje uporabniškega profila
 - Preprečevanje dvojnih rezervacij

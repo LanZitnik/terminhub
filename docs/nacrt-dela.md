@@ -73,5 +73,5 @@ Vsaka vrstica je ena naloga: naslov, kratek opis, rok, stanje. Roki so okvirni i
 | Popravki | Vizualne in strukturne napake | 14. 1. 2027 | Zaključeno |
 | Posnetki zaslona | Posnetki končnega vmesnika v `docs/posnetki/` | 15. 1. 2027 | Zaključeno |
 | Končni README | Dopolniti vse razdelke | 16. 1. 2027 | Zaključeno |
-| Predstavitev | Kratka predstavitev aplikacije in komponent | 16. 1. 2027 | Načrtovano |
+| Predstavitev | Kratka predstavitev aplikacije in komponent | 16. 1. 2027 | Zaključeno |
 | Oddaja v Moodle | Povezava do repozitorija, osnutki, načrt dela, posnetki | 17. 1. 2027 | Načrtovano |
