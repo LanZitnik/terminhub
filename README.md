@@ -146,7 +146,7 @@ App
 
 | Komponenta | Selektor | Opis |
 |---|---|---|
-| `Header` | `app-header` | Logotip, navigacija, gumba Prijava in Registracija |
+| `Header` | `app-header` | Logotip, navigacija, gumba Prijava in Registracija; na ožjih zaslonih mobilni meni (Material Menu) |
 | `Footer` | `app-footer` | Povezave, kontakt, avtorske pravice |
 | `HomePage` | `app-home-page` | Domača stran: hero in kartice priljubljenih igrišč |
 | `Hero` | `app-hero` | Uvodni razdelek z naslovom in gumbom |
@@ -154,13 +154,13 @@ App
 | `FacilitiesPage` | `app-facilities-page` | Seznam igrišč s filtri |
 | `FilterBar` | `app-filter-bar` | Filtri po športu, lokaciji, ceni |
 | `PageTitle` | `app-page-title` | Naslov strani z opisom (**večkrat uporabljena**) |
-| `FacilityDetailPage` | `app-facility-detail-page` | Podrobnosti igrišča, izbira datuma in termina |
+| `FacilityDetailPage` | `app-facility-detail-page` | Podrobnosti igrišča, izbira datuma (Material Datepicker) in termina |
 | `TimeSlot` | `app-time-slot` | En termin: ura, prost/zaseden, gumb Rezerviraj (**večkrat uporabljena**) |
 | `LoginPage` | `app-login-page` | Obrazec za prijavo |
 | `RegisterPage` | `app-register-page` | Obrazec za registracijo |
-| `MyBookingsPage` | `app-my-bookings-page` | Rezervacije prijavljenega uporabnika |
+| `MyBookingsPage` | `app-my-bookings-page` | Rezervacije prijavljenega uporabnika v zavihkih prihajajoče/pretekle/preklicane (Material Tabs) |
 | `BookingItem` | `app-booking-item` | Ena rezervacija z gumbom Prekliči (**večkrat uporabljena**) |
-| `AdminPage` | `app-admin-page` | Tabela igrišč, rezervacije, urejanje |
+| `AdminPage` | `app-admin-page` | Nadzorna plošča v zavihkih: igrišča (tabela, obrazec za dodajanje), termini, rezervacije, uporabniki (Material Table) |
 | `AboutPage` | `app-about-page` | Informacije o aplikaciji |
 | `ContactPage` | `app-contact-page` | Kontaktni podatki in obrazec |
 | `AuthCard` | `app-auth-card` | Skupni okvir obrazcev za prijavo in registracijo s stranskim pasom prednosti (**večkrat uporabljena**, dodana v 3. tednu) |
@@ -351,16 +351,17 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
   - prvi SCSS prijemi: gnezdenje pravil, mixin `surface-card` za temne kartice, mixin `floating-card` v heroju;
   - nov hero: besedilo na sredini, pod njim lok z maketo tedenskega urnika in lebdečimi karticami terminov (samo HTML/SCSS, brez slik);
   - domača stran: pas »Zakaj TerminHub?« s tremi prednostmi, razdelek »Za koga je TerminHub?«, širok pas s pozivom k registraciji;
-  - preverjen prikaz vseh strani pri 1280 px in 500 px.
-- **Težave:** star razvojni strežnik (`ng serve`) je po prehodu na SCSS še vedno iskal `styles.css` in pokvaril predpomnilnik prevajanja (`.angular/cache`) – rešeno z ustavitvijo procesa in brisanjem predpomnilnika; vnosna polja z lastnimi slogi (datum, iskanje, razvrščanje) so ostala bela – dodano temno ozadje in `color-scheme: dark`.
   - **odprava podvajanja:**
     - nov SCSS partial `src/styles/_mixins.scss` z mixini `bp()`, `surface-card`, `input-base`, `pill`; 18 ročnih `@media` poizvedb s sedmimi različnimi mejami (500–960 px) zamenjanih s tremi enotnimi točkami preloma (`sm`, `md`, `lg`);
     - slogi zavihkov, seznamov (`.stack`) in vrstic s številkami (`.stats`) premaknjeni iz strani v globalne sloge;
     - vsa vnosna polja (filtri, datum, iskanje, razvrščanje) uporabljajo skupni `.form-field` oziroma `.input` namesto lastnih slogov;
     - `FacilityCard` in `BookingItem` imata reže `[title]`, `[location]`, `[details]` in sama oblikujeta naslov in opis – odstranjena ponovljena pravila `app-facility-card h3/p` na treh in `app-booking-item h3/p` na dveh straneh;
   - **dve novi skupni komponenti:** `Badge` (oznake stanja v tabelah, rezervacijah, terminih in pri opremi igrišča) in `SectionHeader` (naslovi razdelkov s povezavo ali iskanjem); `BookingItem` in `TimeSlot` zdaj uporabljata `Badge` – primer sestavljanja komponent med seboj;
-  - preverjen prikaz vseh strani po preurejanju (1280 px in 500 px).
-- **Težave (dopolnjeno):** komponenta ne more oblikovati vsebine, ki jo vanjo vstavi nadrejena komponenta (enkapsulacija slogov) – zato imata kartici zdaj lastne reže za naslov in opis in ju oblikujeta sami; povezava v `SectionHeader` je zato oblikovana v slogu domače strani.
+  - preverjen prikaz vseh strani pri 1280 px in 500 px.
+- **Težave:**
+  - star razvojni strežnik (`ng serve`) je po prehodu na SCSS še vedno iskal `styles.css` in pokvaril predpomnilnik prevajanja (`.angular/cache`) – rešeno z ustavitvijo procesa in brisanjem predpomnilnika;
+  - vnosna polja z lastnimi slogi (datum, iskanje, razvrščanje) so ostala bela – dodano temno ozadje in `color-scheme: dark`;
+  - komponenta ne more oblikovati vsebine, ki jo vanjo vstavi nadrejena komponenta (enkapsulacija slogov) – zato imata kartici zdaj lastne reže za naslov in opis in ju oblikujeta sami; povezava v `SectionHeader` je zato oblikovana v slogu domače strani.
 - **Sledi:** 5. teden: Angular Material (vsaj 4 vrste komponent) in Font Awesome (vsaj 5 ikon; emoji ikone športov in prednosti bodo zamenjane s `<fa-icon>`).
 
 ### 5. teden
@@ -408,6 +409,7 @@ Naloge spremljam v datoteki [docs/nacrt-dela.md](docs/nacrt-dela.md), razdeljene
   - posnetki vseh 9 prikazov v namizni in mobilni različici v `docs/posnetki/`;
   - končni README: razdelek o izpolnjevanju zahtev, posnetki zaslona, navodila za teste, posodobljena hierarhija komponent.
 - **Težave:** urejevalnik VS Code uporablja TypeScript 6, projekt pa 5.9, zato je v `tsconfig.app.json` javil napako o manjkajočem `rootDir` – dodan `"rootDir": "./src"`, ki deluje z obema različicama; Karma privzeto išče Chrome – testi so bili zagnani z Edge prek spremenljivke `CHROME_BIN`.
+- **Sledi:** predstavitev aplikacije in oddaja v Moodle (povezava do repozitorija, osnutki, načrt dela, posnetki zaslona); nadaljnji razvoj po spodnjem načrtu.
 
 ## Neimplementirane funkcionalnosti in nadaljnji razvoj
 
@@ -422,3 +424,14 @@ Spodnje funkcionalnosti so načrtovane, vendar v tej vaji niso izdelane:
 - E-poštna obvestila o rezervacijah
 - Spletno plačevanje
 - Dinamičen prikaz podatkov (`@for`, `@if`, `input()`) in povezava s strežnikom prek storitev (services)
+- Delujoči filtri in iskanje na seznamu igrišč ter preverjanje vnosov v obrazcih (reaktivni obrazci)
+
+### Načrt nadaljnjega razvoja
+
+| Faza | Vsebina | Rezultat |
+|---|---|---|
+| 1. Dinamični čelni del | Podatki iz statičnega HTML v TypeScript modele (`Facility`, `TimeSlot`, `Booking`); prikaz z `@for`/`@if`; komponente prejmejo podatke prek `input()` in sporočajo dogodke prek `output()`; reaktivni obrazci z validacijo; delujoči filtri in razvrščanje | Aplikacija deluje z lažnimi podatki brez strežnika |
+| 2. Zaledni del | Node.js + Express REST API (`/api/facilities`, `/api/timeslots`, `/api/bookings`, `/api/users`); podatkovna baza po podatkovnem modelu zgoraj; Angular storitve s `HttpClient` | Trajno shranjeni podatki |
+| 3. Avtentikacija in vloge | Registracija in prijava z JWT, zgoščena gesla, route guards za `/moje-rezervacije` in `/admin`, prikaz menija glede na vlogo | Ločene pravice gosta, uporabnika in administratorja |
+| 4. Poslovna pravila | Preprečevanje dvojnih rezervacij (en aktiven `Booking` na `TimeSlot`), preklic do 24 ur pred terminom, samodejno ustvarjanje terminov iz delovnega časa | Zanesljivo rezerviranje |
+| 5. Nadgradnje | E-poštna obvestila, urejanje profila, spletno plačevanje, statistika zasedenosti za upravljavce | Popolnejša storitev |
